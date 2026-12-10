@@ -31,10 +31,11 @@
     .navbar {
       background-color: #ffffff;
       border-bottom: 1px solid #e2e8f0;
-      padding: 10px 20px;
+      padding: 8px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       z-index: 1000;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
       flex-shrink: 0;
@@ -43,48 +44,99 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      flex-shrink: 0;
     }
 
     .brand h1 {
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 800;
       color: #0f172a;
       letter-spacing: -0.3px;
+      white-space: nowrap;
     }
 
     .brand p {
-      font-size: 11px;
+      font-size: 10.5px;
       color: #64748b;
       margin-top: 1px;
       font-weight: 500;
+      white-space: nowrap;
     }
 
-    /* ================= STATS & HEADER LEGEND ================= */
+    /* ================= STATS ================= */
     .header-right-group {
       display: flex;
       align-items: center;
-      gap: 16px;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 0;
     }
 
     .stats-container {
       display: flex;
-      gap: 10px;
-      flex: 1;
-      max-width: 860px;
+      gap: 6px;
+      flex: 0 1 auto;
+      max-width: 720px;
+      width: 100%;
+      min-width: 0;
     }
 
     .stat-card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 8px 12px;
+      border-radius: 8px;
+      padding: 5px 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex: 1;
       min-width: 0;
-      gap: 8px;
+      gap: 4px;
+      user-select: none;
+      transition: all 0.2s ease;
+    }
+
+    .stat-card.clickable-stat {
+      cursor: pointer;
+    }
+
+    .stat-card.clickable-stat:hover {
+      filter: brightness(0.98);
+      transform: translateY(-1px);
+    }
+
+    /* EFEK WARNA SAAT AKTIF */
+    .stat-card[data-theme="orange"].stat-active {
+      border-color: #fdba74;
+      background-color: #fffaf5;
+    }
+    .stat-card[data-theme="blue"].stat-active {
+      border-color: #93c5fd;
+      background-color: #f8fbff;
+    }
+    .stat-card[data-theme="purple"].stat-active {
+      border-color: #d8b4fe;
+      background-color: #fcf9ff;
+    }
+    .stat-card[data-theme="amber"].stat-active {
+      border-color: #fcd34d;
+      background-color: #fffdf5;
+    }
+    .stat-card[data-theme="red"].stat-active {
+      border-color: #fca5a5;
+      background-color: #fffafa;
+    }
+    .stat-card[data-theme="green"].stat-active {
+      border-color: #6ee7b7;
+      background-color: #f6fdf9;
+    }
+
+    /* KONDISI NONAKTIF (MANUAL TOGGLE) */
+    .stat-card.stat-inactive {
+      opacity: 0.48;
+      border-color: #e2e8f0;
+      background-color: #f8fafc;
     }
 
     .stat-content {
@@ -94,10 +146,10 @@
     }
 
     .stat-label {
-      font-size: 9px;
+      font-size: 8px;
       font-weight: 700;
       color: #64748b;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
       text-transform: uppercase;
       white-space: nowrap;
       overflow: hidden;
@@ -105,14 +157,15 @@
     }
 
     .stat-content h2 {
-      font-size: 19px;
+      font-size: 15px;
       font-weight: 800;
       line-height: 1.1;
       margin: 2px 0;
+      color: #0f172a;
     }
 
     .stat-sub {
-      font-size: 9px;
+      font-size: 8px;
       color: #94a3b8;
       font-weight: 500;
       white-space: nowrap;
@@ -120,16 +173,10 @@
       text-overflow: ellipsis;
     }
 
-    .stat-orange h2 { color: #ea580c; }
-    .stat-blue h2   { color: #2563eb; }
-    .stat-purple h2 { color: #9333ea; }
-    .stat-amber h2  { color: #d97706; }
-    .stat-green h2  { color: #059669; }
-
     .stat-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -141,81 +188,13 @@
     .purple-icon { background-color: #faf5ff; color: #9333ea; }
     .amber-icon  { background-color: #fffbeb; color: #d97706; }
     .green-icon  { background-color: #f0fdf4; color: #059669; }
-
-    /* HEADER LEGEND FILTER BUTTONS */
-    .header-legend {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      padding: 0 4px;
-    }
-
-    .legend-filter-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex: 1;
-      min-width: 95px;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #475569;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      padding: 6px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.2s;
-      opacity: 0.5;
-    }
-
-    .legend-filter-btn:hover {
-      border-color: #94a3b8;
-      background: #f8fafc;
-    }
-
-    .legend-filter-btn.active {
-      opacity: 1;
-      border-color: #0f172a;
-      background: #f8fafc;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
-    }
-
-    .legend-filter-btn[data-status="Existing"].active {
-      border-color: #ff6700;
-      background: #fff7ed;
-      color: #c2410c;
-    }
-
-    .legend-filter-btn[data-status="Progress"].active {
-      border-color: #2563eb;
-      background: #eff6ff;
-      color: #1e40af;
-    }
-
-    .legend-filter-btn[data-status="2027"].active {
-      border-color: #d97706;
-      background: #fffbeb;
-      color: #b45309;
-    }
-
-    .legend-filter-btn[data-status="No Store"].active {
-      border-color: #059669;
-      background: #f0fdf4;
-      color: #065f46;
-    }
-
-    .legend-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-    }
+    .red-icon    { background-color: #fef2f2; color: #dc2626; }
 
     /* ================= LAYOUT ================= */
     .main-layout {
       display: flex;
       flex: 1;
-      height: calc(100vh - 63px);
+      height: calc(100vh - 61px);
       position: relative;
       overflow: hidden;
     }
@@ -496,10 +475,11 @@
       letter-spacing: 0.2px;
     }
 
-    .badge-existing { background-color: #ffedd5; color: #c2410c; }
-    .badge-progress { background-color: #dbeafe; color: #1e40af; }
-    .badge-2027     { background-color: #fef3c7; color: #b45309; }
-    .badge-nostore  { background-color: #d1fae5; color: #065f46; }
+    .badge-existing  { background-color: #ffedd5; color: #c2410c; }
+    .badge-progress  { background-color: #dbeafe; color: #1e40af; }
+    .badge-2027      { background-color: #fef3c7; color: #b45309; }
+    .badge-nostore   { background-color: #d1fae5; color: #065f46; }
+    .badge-suspended { background-color: #fee2e2; color: #b91c1c; }
 
     .card-meta-row {
       display: flex;
@@ -754,7 +734,7 @@
   <header class="navbar">
     <div class="brand">
       <div class="brand-logo-xiaomi" style="background: none; padding: 0; box-shadow: none;">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/a/ae/Xiaomi_logo_%282021-%29.svg" alt="Xiaomi Logo" style="width: 40px; height: 40px; border-radius: 12px; display: block;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/ae/Xiaomi_logo_%282021-%29.svg" alt="Xiaomi Logo" style="width: 36px; height: 36px; border-radius: 10px; display: block;">
       </div>
       <div>
         <h1>Indonesia Xiaomi Store Locator</h1>
@@ -762,80 +742,74 @@
       </div>
     </div>
 
-    <!-- STATS & HEADER LEGEND GROUP -->
+    <!-- STATS -->
     <div class="header-right-group">
-      <!-- STATS -->
       <div class="stats-container">
-        <div class="stat-card">
+        <div class="stat-card stat-active" data-theme="orange" data-stat="total">
           <div class="stat-content">
             <span class="stat-label">Total Stores</span>
             <h2 id="stat-total">0</h2>
-            <span class="stat-sub">Active & Pipeline</span>
+            <span class="stat-sub">Total Stores</span>
           </div>
           <div class="stat-icon orange-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
           </div>
         </div>
 
-        <div class="stat-card">
+        <div class="stat-card clickable-stat stat-active" data-theme="blue" data-stat="Existing" title="Klik untuk toggle Operations (Existing)">
           <div class="stat-content">
             <span class="stat-label">Operations</span>
             <h2 id="stat-existing">0</h2>
             <span class="stat-sub">Active Stores</span>
           </div>
           <div class="stat-icon blue-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
           </div>
         </div>
 
-        <div class="stat-card">
+        <div class="stat-card clickable-stat stat-active" data-theme="purple" data-stat="Progress" title="Klik untuk toggle Upcoming (Progress)">
           <div class="stat-content">
             <span class="stat-label">Upcoming</span>
             <h2 id="stat-progress">0</h2>
             <span class="stat-sub">Pipeline</span>
           </div>
           <div class="stat-icon purple-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
           </div>
         </div>
 
-        <div class="stat-card">
+        <div class="stat-card clickable-stat stat-active" data-theme="amber" data-stat="2027" title="Klik untuk toggle 2027">
           <div class="stat-content">
             <span class="stat-label">2027</span>
             <h2 id="stat-2027">0</h2>
             <span class="stat-sub">Planned 2027</span>
           </div>
           <div class="stat-icon amber-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
           </div>
         </div>
 
-        <div class="stat-card">
+        <div class="stat-card clickable-stat stat-active" data-theme="red" data-stat="Suspended" title="Klik untuk toggle Suspended">
+          <div class="stat-content">
+            <span class="stat-label">Suspended</span>
+            <h2 id="stat-suspended">0</h2>
+            <span class="stat-sub">Suspended Stores</span>
+          </div>
+          <div class="stat-icon red-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line></svg>
+          </div>
+        </div>
+
+        <div class="stat-card clickable-stat stat-inactive" data-theme="green" data-stat="No Store" title="Klik manual untuk toggle No Store In Mall">
           <div class="stat-content">
             <span class="stat-label">No Store In Mall</span>
             <h2 id="stat-nostore">0</h2>
             <span class="stat-sub">Mall Candidates</span>
           </div>
           <div class="stat-icon green-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
           </div>
         </div>
-      </div>
-
-      <!-- HEADER LEGEND / STATUS FILTER BUTTONS -->
-      <div class="header-legend">
-        <button class="legend-filter-btn active" data-status="Existing">
-          <span class="legend-dot" style="background-color: #ff6700;"></span> Existing
-        </button>
-        <button class="legend-filter-btn active" data-status="Progress">
-          <span class="legend-dot" style="background-color: #2563eb;"></span> Progress
-        </button>
-        <button class="legend-filter-btn active" data-status="2027">
-          <span class="legend-dot" style="background-color: #d97706;"></span> 2027
-        </button>
-        <button class="legend-filter-btn" data-status="No Store">
-          <span class="legend-dot" style="background-color: #059669;"></span> No Store
-        </button>
       </div>
     </div>
   </header>
@@ -906,6 +880,8 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
   <script>
+    const DEFAULT_ACTIVE_STATUSES = ['Existing', 'Progress', '2027', 'Suspended'];
+
     const standardLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '© OpenStreetMap contributors',
       maxZoom: 19
@@ -929,7 +905,7 @@
       city: [],
       type: [],
       grade: [],
-      status: ['Existing', 'Progress', '2027']
+      status: [...DEFAULT_ACTIVE_STATUSES]
     };
 
     function getPinSizeByZoom(zoomLevel) {
@@ -946,7 +922,10 @@
       let lightColor = '#FF6700'; 
       let darkColor  = '#D95300';
 
-      if (st.includes('2027')) {
+      if (st.includes('SUSPENDED')) {
+        lightColor = '#DC2626';
+        darkColor  = '#B91C1C';
+      } else if (st.includes('2027')) {
         lightColor = '#D97706';
         darkColor  = '#B45309';
       } else if (st.includes('PROGRESS') || st.includes('UPCOMING')) {
@@ -1056,7 +1035,7 @@
 
       allStores = [...formattedStores, ...formattedCandidates];
       setupMultiSelects();
-      setupLegendFilters();
+      setupStatCardFilters();
       applyFilters();
     }
 
@@ -1161,23 +1140,37 @@
       if (resetBtn) resetBtn.addEventListener('click', resetFilters);
     }
 
-    function setupLegendFilters() {
-      const legendBtns = document.querySelectorAll('.legend-filter-btn');
-      legendBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const statusVal = btn.getAttribute('data-status');
-          btn.classList.toggle('active');
+    function isStatusActive(statusVal) {
+      return selectedFilters.status.some(s => s.toLowerCase() === statusVal.toLowerCase());
+    }
 
-          if (btn.classList.contains('active')) {
-            if (!selectedFilters.status.includes(statusVal)) {
-              selectedFilters.status.push(statusVal);
-            }
-          } else {
-            selectedFilters.status = selectedFilters.status.filter(s => s.toLowerCase() !== statusVal.toLowerCase());
-          }
-          applyFilters();
+    function toggleStatusFilter(statusVal) {
+      if (isStatusActive(statusVal)) {
+        selectedFilters.status = selectedFilters.status.filter(s => s.toLowerCase() !== statusVal.toLowerCase());
+      } else {
+        selectedFilters.status.push(statusVal);
+      }
+      syncStatCardsUI();
+      applyFilters();
+    }
+
+    function syncStatCardsUI() {
+      document.querySelectorAll('.stat-card.clickable-stat[data-stat]').forEach(card => {
+        const statType = card.getAttribute('data-stat');
+        const active = isStatusActive(statType);
+        card.classList.toggle('stat-active', active);
+        card.classList.toggle('stat-inactive', !active);
+      });
+    }
+
+    function setupStatCardFilters() {
+      document.querySelectorAll('.stat-card.clickable-stat[data-stat]').forEach(card => {
+        card.addEventListener('click', () => {
+          const statType = card.getAttribute('data-stat');
+          toggleStatusFilter(statType);
         });
       });
+      syncStatCardsUI();
     }
 
     function updateBtnLabel(container, btn, defaultLabel, selectedArray, totalOptions = []) {
@@ -1225,7 +1218,7 @@
         const matchCity = selectedFilters.city.length === 0 || selectedFilters.city.some(v => v.toLowerCase() === (store["City"] || '').toLowerCase());
         const matchType = selectedFilters.type.length === 0 || selectedFilters.type.some(v => v.toLowerCase() === (store["Type"] || '').toLowerCase());
         const matchGrade = selectedFilters.grade.length === 0 || selectedFilters.grade.some(v => v.toLowerCase() === storeGrade.toLowerCase());
-        const matchStatus = selectedFilters.status.length === 0 || selectedFilters.status.some(st => st.toLowerCase() === storeStatus.toLowerCase());
+        const matchStatus = selectedFilters.status.length > 0 && selectedFilters.status.some(st => st.toLowerCase() === storeStatus.toLowerCase());
 
         return matchSearch && matchPartner && matchRegion && matchProvince && matchCity && matchType && matchGrade && matchStatus;
       });
@@ -1280,15 +1273,8 @@
         }
       });
 
-      selectedFilters.status = ['Existing', 'Progress', '2027'];
-      document.querySelectorAll('.legend-filter-btn').forEach(btn => {
-        const st = btn.getAttribute('data-status');
-        if (st === 'Existing' || st === 'Progress' || st === '2027') {
-          btn.classList.add('active');
-        } else {
-          btn.classList.remove('active');
-        }
-      });
+      selectedFilters.status = [...DEFAULT_ACTIVE_STATUSES];
+      syncStatCardsUI();
 
       map.closePopup();
       activePopupMarker = null;
@@ -1298,18 +1284,20 @@
     }
 
     function updateDashboard() {
-      const existing = filteredStores.filter(s => String(s["Status"]).toLowerCase() === 'existing').length;
-      const progress = filteredStores.filter(s => String(s["Status"]).toLowerCase() === 'progress').length;
-      const stat2027  = filteredStores.filter(s => String(s["Status"]).toLowerCase() === '2027').length;
-      const noStore  = filteredStores.filter(s => String(s["Status"]).toLowerCase() === 'no store').length;
-      const totalAll  = filteredStores.length;
+      const existing  = filteredStores.filter(s => String(s["Status"]).toLowerCase() === 'existing').length;
+      const progress  = filteredStores.filter(s => String(s["Status"]).toLowerCase() === 'progress').length;
+      const stat2027   = filteredStores.filter(s => String(s["Status"]).toLowerCase() === '2027').length;
+      const noStore   = filteredStores.filter(s => String(s["Status"]).toLowerCase() === 'no store').length;
+      const suspended = filteredStores.filter(s => String(s["Status"]).toLowerCase() === 'suspended').length;
+      const totalDisplayed = filteredStores.length;
 
-      document.getElementById('stat-total').textContent = totalAll;
+      document.getElementById('stat-total').textContent = totalDisplayed;
       document.getElementById('stat-existing').textContent = existing;
       document.getElementById('stat-progress').textContent = progress;
       document.getElementById('stat-2027').textContent = stat2027;
       document.getElementById('stat-nostore').textContent = noStore;
-      document.getElementById('stores-found-text').textContent = `${totalAll} location found`;
+      document.getElementById('stat-suspended').textContent = suspended;
+      document.getElementById('stores-found-text').textContent = `${totalDisplayed} location found`;
 
       renderStoreList();
       renderMarkers();
@@ -1324,7 +1312,9 @@
         const status = store["Status"] || 'No Store';
         const stUpper = status.toUpperCase();
         let badgeClass = 'badge-nostore';
-        if (stUpper.includes('EXISTING')) {
+        if (stUpper.includes('SUSPENDED')) {
+          badgeClass = 'badge-suspended';
+        } else if (stUpper.includes('EXISTING')) {
           badgeClass = 'badge-existing';
         } else if (stUpper.includes('2027')) {
           badgeClass = 'badge-2027';
