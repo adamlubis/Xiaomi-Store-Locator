@@ -5,819 +5,1231 @@ window.DEFAULT_XIAOMI_LOGO = DEFAULT_XIAOMI_LOGO;
 
 const DEFAULT_ACTIVE_STATUSES = ['Existing', 'Progress', '2027', 'Suspended'];
 
-    const standardLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© OpenStreetMap contributors', maxZoom: 19
+const standardLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© OpenStreetMap contributors', maxZoom: 19
+});
+const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+  attribution: 'Tiles © Esri', maxZoom: 18
+});
+const map = L.map('map', { zoomControl: false, layers: [standardLayer], preferCanvas: true })
+  .setView([-2.548926, 118.014863], 5);
+L.control.zoom({ position: 'bottomright' }).addTo(map);
+let currentBaseLayer = standardLayer;
+
+function setBaseLayer(layer) {
+  if (currentBaseLayer) map.removeLayer(currentBaseLayer);
+  currentBaseLayer = layer;
+  layer.addTo(map);
+}
+
+function setupMapChrome() {
+  const standardBtn = document.getElementById('map-standard');
+  const satelliteBtn = document.getElementById('map-satellite');
+  const fitBtn = document.getElementById('map-fit');
+  const fullBtn = document.getElementById('map-fullscreen');
+
+  standardBtn?.addEventListener('click', () => {
+    setBaseLayer(standardLayer);
+    standardBtn.classList.add('active');
+    satelliteBtn?.classList.remove('active');
+  });
+  satelliteBtn?.addEventListener('click', () => {
+    setBaseLayer(satelliteLayer);
+    satelliteBtn.classList.add('active');
+    standardBtn?.classList.remove('active');
+  });
+  fitBtn?.addEventListener('click', () => {
+    const pts = filteredStores
+      .map(s => [parseNum(s.Latitude), parseNum(s.Longitude)])
+      .filter(p => Number.isFinite(p[0]) && Number.isFinite(p[1]));
+    if (pts.length) map.fitBounds(L.latLngBounds(pts), { padding: [36, 36], maxZoom: 6 });
+    else map.setView([-2.548926, 118.014863], 5);
+  });
+  fullBtn?.addEventListener('click', () => {
+    const el = document.querySelector('.map-container');
+    if (!document.fullscreenElement) el?.requestFullscreen?.();
+    else document.exitFullscreen?.();
+    setTimeout(() => map.invalidateSize(), 250);
+  });
+  document.addEventListener('fullscreenchange', () => setTimeout(() => map.invalidateSize(), 150));
+}
+setupMapChrome();
+
+let allStores = [];
+let filteredStores = [];
+let masterCitiesData = [];
+let cityDemographicsMap = new Map();
+let markersLayer = L.layerGroup().addTo(map);
+let connectionLinesGroup = L.layerGroup().addTo(map);
+let cityBoundaryLayer = null;
+let customClickMarker = null;
+let activePopupMarker = null;
+let filterListenersBound = false;
+const onlineGeoCache = new Map();
+
+const selectedFilters = {
+  partner: [],
+  region: [],
+  province: [],
+  city: [],
+  type: [],
+  grade: [],
+  status: [...DEFAULT_ACTIVE_STATUSES]
+};
+
+function getStorePhotoSrc(store) {
+  const raw = store?.['Photo URL'] || store?.['Image URL'] || store?.['Image'] || '';
+  const cleaned = String(raw || '').trim();
+  if (!cleaned || cleaned === '-') return DEFAULT_STORE_PHOTO;
+  if (/^(https?:\/\/|data:image\/|\/|\.\/|\.\.\/)/i.test(cleaned)) {
+    return cleaned;
+  }
+  return DEFAULT_STORE_PHOTO;
+}
+
+function escapeHtmlAttr(val) {
+  return String(val ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;');
+}
+
+function normalizeCityText(v) {
+  return String(v || '')
+    .toLowerCase()
+    .replace(/\btangsel\b/g, 'kota tangerang selatan')
+    .replace(/\bkab\.\s*/g, 'kabupaten ')
+    .replace(/\bkota\s+adm\.\s*|\bkota\s+administrasi\s*/g, 'kota ')
+    .replace(/\blubuk\s+linggau\b/g, 'lubuklinggau')
+    .replace(/\bpalangkaraya\b/g, 'palangka raya')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function normCity(v) {
+  const clean = normalizeCityText(v);
+  if (!clean) return '';
+
+  const isKota = /\bkota\b/.test(clean);
+  const isKab = /\bkabupaten\b/.test(clean);
+  const baseName = clean
+    .replace(/\b(kabupaten|kota)\b/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (!baseName) return '';
+
+  if (isKota && !isKab) return `kota:${baseName}`;
+  if (isKab && !isKota) return `kabupaten:${baseName}`;
+  return `wilayah:${baseName}`;
+}
+
+function buildCityDemographicsLookup(rows = []) {
+  cityDemographicsMap.clear();
+  if (!Array.isArray(rows)) return;
+
+  rows.forEach(row => {
+    const key = normCity(row.City || row.city || row.Kabupaten_Kota || '');
+    if (!key) return;
+
+    const pop = row.Population ?? row.population ?? row['City Population'] ?? '';
+    const gdpYear = row['GDP/Year'] ?? row.gdp_year ?? row.GDP_Year ?? '';
+    const gdpYearNum = parseNum(gdpYear);
+    const gdpMonthRaw = row['GDP/Month'] ?? row.gdp_month ?? row.GDP_Month ?? '';
+    const gdpMonth =
+      gdpMonthRaw !== '' && gdpMonthRaw !== undefined && gdpMonthRaw !== null
+        ? gdpMonthRaw
+        : (!isNaN(gdpYearNum) ? Math.round(gdpYearNum / 12) : '');
+
+    cityDemographicsMap.set(key, {
+      Region: row.Region || row.region || '',
+      Province: row.Province || row.province || '',
+      City: row.City || row.city || '',
+      Population: pop,
+      'GDP/Year': gdpYear,
+      'GDP/Month': gdpMonth
     });
-    const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-      attribution: 'Tiles © Esri', maxZoom: 18
-    });
-    const map = L.map('map', { zoomControl: false, layers: [standardLayer], preferCanvas: true })
-      .setView([-2.548926, 118.014863], 5);
-    L.control.zoom({ position: 'bottomright' }).addTo(map);
-    let currentBaseLayer = standardLayer;
-    function setBaseLayer(layer) { if (currentBaseLayer) map.removeLayer(currentBaseLayer); currentBaseLayer = layer; layer.addTo(map); }
-    function setupMapChrome() {
-      const standardBtn = document.getElementById('map-standard');
-      const satelliteBtn = document.getElementById('map-satellite');
-      const fitBtn = document.getElementById('map-fit');
-      const fullBtn = document.getElementById('map-fullscreen');
-      standardBtn?.addEventListener('click', () => { setBaseLayer(standardLayer); standardBtn.classList.add('active'); satelliteBtn?.classList.remove('active'); });
-      satelliteBtn?.addEventListener('click', () => { setBaseLayer(satelliteLayer); satelliteBtn.classList.add('active'); standardBtn?.classList.remove('active'); });
-      fitBtn?.addEventListener('click', () => { const pts = filteredStores.map(s => [parseNum(s.Latitude), parseNum(s.Longitude)]).filter(p => Number.isFinite(p[0]) && Number.isFinite(p[1])); if (pts.length) map.fitBounds(L.latLngBounds(pts), { padding: [36,36], maxZoom: 6 }); else map.setView([-2.548926,118.014863],5); });
-      fullBtn?.addEventListener('click', () => { const el=document.querySelector('.map-container'); if (!document.fullscreenElement) el?.requestFullscreen?.(); else document.exitFullscreen?.(); setTimeout(() => map.invalidateSize(), 250); });
-      document.addEventListener('fullscreenchange', () => setTimeout(() => map.invalidateSize(), 150));
-    }
-    setupMapChrome();
+  });
+}
 
-    let allStores = [];
-    let filteredStores = [];
-    let markersLayer = L.layerGroup().addTo(map);
-    let connectionLinesGroup = L.layerGroup().addTo(map);
-    let customClickMarker = null;
-    let activePopupMarker = null;
+function getDemoForCity(cityName, storeFallback = {}) {
+  const key = normCity(cityName);
+  const fromFile = key ? (cityDemographicsMap.get(key) || {}) : {};
+  const fromMaster = key
+    ? (masterCitiesData.find(c => normCity(c.City) === key) || {})
+    : {};
 
-    const selectedFilters = {
-      partner: [],
-      region: [],
-      province: [],
-      city: [],
-      type: [],
-      grade: [],
-      status: [...DEFAULT_ACTIVE_STATUSES]
-    };
+  const hasVal = v => v !== undefined && v !== null && String(v).trim() !== '' && String(v).trim() !== '-';
 
-    function getPinSizeByZoom(zoomLevel) {
-      if (zoomLevel >= 15) return { width: 28, height: 38 }; 
-      if (zoomLevel >= 12) return { width: 22, height: 30 }; 
-      if (zoomLevel >= 9)  return { width: 16, height: 22 }; 
-      return { width: 12, height: 16 };                       
-    }
+  const pop = hasVal(fromFile.Population)
+    ? fromFile.Population
+    : (hasVal(storeFallback.Population || storeFallback['POPULATION'] || storeFallback['City Population'])
+      ? (storeFallback.Population || storeFallback['POPULATION'] || storeFallback['City Population'])
+      : (hasVal(fromMaster.Population) ? fromMaster.Population : ''));
 
-    function createMapPinIcon(status, zoomLevel) {
-      const { width, height } = getPinSizeByZoom(zoomLevel);
-      const st = String(status || '').toUpperCase();
+  const gdpYear = hasVal(fromFile['GDP/Year'])
+    ? fromFile['GDP/Year']
+    : (hasVal(storeFallback['GDP/Year'])
+      ? storeFallback['GDP/Year']
+      : (hasVal(fromMaster['GDP/Year']) ? fromMaster['GDP/Year'] : ''));
 
-      // Keep each status visually distinct at every zoom level.
-      let lightColor = '#FF6900';
-      let darkColor  = '#D95300';
-      let centerMark = `
-        <circle cx="50" cy="48" r="18" fill="#FFFFFF"/>
-        <circle cx="50" cy="48" r="10" fill="${lightColor}"/>
-      `;
+  const gdpYearNum = parseNum(gdpYear);
+  const gdpMonth = hasVal(fromFile['GDP/Month'])
+    ? fromFile['GDP/Month']
+    : (hasVal(storeFallback['GDP/Month'])
+      ? storeFallback['GDP/Month']
+      : (hasVal(fromMaster['GDP/Month'])
+        ? fromMaster['GDP/Month']
+        : (!isNaN(gdpYearNum) ? Math.round(gdpYearNum / 12) : '')));
 
-      if (st.includes('SUSPENDED')) {
-        lightColor = '#8B5CF6';
-        darkColor  = '#6D28D9';
-      } else if (st.includes('2027')) {
-        lightColor = '#475569';
-        darkColor  = '#334155';
-      } else if (st.includes('PROGRESS') || st.includes('UPCOMING')) {
-        lightColor = '#2563EB';
-        darkColor  = '#1D4ED8';
-      } else if (st.includes('NO STORE') || st.includes('POTENTIAL') || st.includes('NO MALL')) {
-        lightColor = '#059669';
-        darkColor  = '#047857';
-      } else if (st.includes('EXISTING')) {
-        // Small Xiaomi-style mi mark only for Existing stores.
-        centerMark = `
-          <rect x="30" y="28" width="40" height="40" rx="10" fill="#FFFFFF"/>
-          <rect x="34" y="32" width="32" height="32" rx="7" fill="#FF6900"/>
-          <text x="50" y="55" text-anchor="middle"
-            font-family="Arial, Helvetica, sans-serif" font-size="20"
-            font-weight="900" letter-spacing="-1.5" fill="#FFFFFF">mi</text>
-        `;
+  return {
+    Region: fromFile.Region || storeFallback.Region || fromMaster.Region || '',
+    Province: fromFile.Province || storeFallback.Province || fromMaster.Province || '',
+    City: fromFile.City || storeFallback.City || fromMaster.City || cityName || '',
+    Population: pop,
+    'GDP/Year': gdpYear,
+    'GDP/Month': gdpMonth
+  };
+}
+
+function toTitleCaseID(str) {
+  return String(str || '')
+    .toLowerCase()
+    .replace(/\b\w/g, c => c.toUpperCase())
+    .replace(/\bDki\b/g, 'DKI')
+    .replace(/\bDi\b/g, 'DI');
+}
+
+function getPinSizeByZoom(zoomLevel) {
+  if (zoomLevel >= 15) return { width: 28, height: 38 };
+  if (zoomLevel >= 12) return { width: 22, height: 30 };
+  if (zoomLevel >= 9)  return { width: 16, height: 22 };
+  return { width: 12, height: 16 };
+}
+
+function createMapPinIcon(status, zoomLevel) {
+  const { width, height } = getPinSizeByZoom(zoomLevel);
+  const st = String(status || '').toUpperCase();
+
+  let lightColor = '#FF6900';
+  let darkColor  = '#D95300';
+  let centerMark = `
+    <circle cx="50" cy="48" r="18" fill="#FFFFFF"/>
+    <circle cx="50" cy="48" r="10" fill="${lightColor}"/>
+  `;
+
+  if (st.includes('SUSPENDED')) {
+    lightColor = '#8B5CF6';
+    darkColor  = '#6D28D9';
+  } else if (st.includes('2027')) {
+    lightColor = '#475569';
+    darkColor  = '#334155';
+  } else if (st.includes('PROGRESS') || st.includes('UPCOMING')) {
+    lightColor = '#2563EB';
+    darkColor  = '#1D4ED8';
+  } else if (st.includes('NO STORE') || st.includes('POTENTIAL') || st.includes('NO MALL')) {
+    lightColor = '#059669';
+    darkColor  = '#047857';
+  } else if (st.includes('EXISTING')) {
+    centerMark = `
+      <rect x="30" y="28" width="40" height="40" rx="10" fill="#FFFFFF"/>
+      <rect x="34" y="32" width="32" height="32" rx="7" fill="#FF6900"/>
+      <text x="50" y="55" text-anchor="middle"
+        font-family="Arial, Helvetica, sans-serif" font-size="20"
+        font-weight="900" letter-spacing="-1.5" fill="#FFFFFF">mi</text>
+    `;
+  }
+
+  const svgPin = `
+    <svg viewBox="0 0 100 130" style="width:100%;height:100%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50 0 C22.386 0 0 22.386 0 50 C0 80 50 130 50 130 C50 130 100 80 100 50 C100 22.386 77.614 0 50 0 Z" fill="#FFFFFF"/>
+      <path d="M50 6 C25.7 6 6 25.7 6 50 C6 76 50 121 50 121 Z" fill="${lightColor}"/>
+      <path d="M50 6 C74.3 6 94 25.7 94 50 C94 76 50 121 50 121 Z" fill="${darkColor}"/>
+      ${centerMark}
+    </svg>
+  `;
+
+  return L.divIcon({
+    className: 'custom-map-pin-icon',
+    html: `<div style="width:${width}px;height:${height}px;">${svgPin}</div>`,
+    iconSize: [width, height],
+    iconAnchor: [width / 2, height],
+    popupAnchor: [0, -height]
+  });
+}
+
+function parseNum(val) {
+  if (typeof val === 'number') return Number.isFinite(val) ? val : NaN;
+  if (typeof val === 'string') {
+    const s = val.replace(/Rp/gi, '').trim();
+    if (!s || s === '-') return NaN;
+    let normalized = s;
+    if (s.includes(',') && s.includes('.')) {
+      normalized = s.lastIndexOf(',') > s.lastIndexOf('.')
+        ? s.replace(/\./g, '').replace(',', '.')
+        : s.replace(/,/g, '');
+    } else if (s.includes('.')) {
+      const parts = s.split('.');
+      if (parts.length > 1 && parts[parts.length - 1].length === 3 && parts.slice(1).every(p => /^\d{3}$/.test(p))) {
+        normalized = parts.join('');
       }
-
-      const svgPin = `
-        <svg viewBox="0 0 100 130" style="width:100%;height:100%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));" xmlns="http://www.w3.org/2000/svg">
-          <path d="M50 0 C22.386 0 0 22.386 0 50 C0 80 50 130 50 130 C50 130 100 80 100 50 C100 22.386 77.614 0 50 0 Z" fill="#FFFFFF"/>
-          <path d="M50 6 C25.7 6 6 25.7 6 50 C6 76 50 121 50 121 Z" fill="${lightColor}"/>
-          <path d="M50 6 C74.3 6 94 25.7 94 50 C94 76 50 121 50 121 Z" fill="${darkColor}"/>
-          ${centerMark}
-        </svg>
-      `;
-
-      return L.divIcon({
-        className: 'custom-map-pin-icon',
-        html: `<div style="width:${width}px;height:${height}px;">${svgPin}</div>`,
-        iconSize: [width, height],
-        iconAnchor: [width / 2, height],
-        popupAnchor: [0, -height]
-      });
-    }
-
-    function parseNum(val) {
-      if (typeof val === 'number') return val;
-      if (typeof val === 'string') {
-        const cleaned = val.replace(',', '.').trim();
-        const num = parseFloat(cleaned);
-        return isNaN(num) ? NaN : num;
+    } else if (s.includes(',')) {
+      const parts = s.split(',');
+      if (parts.length > 1 && parts[parts.length - 1].length === 3 && parts.slice(1).every(p => /^\d{3}$/.test(p))) {
+        normalized = parts.join('');
+      } else {
+        normalized = s.replace(',', '.');
       }
-      return NaN;
     }
+    const num = parseFloat(normalized);
+    return isNaN(num) ? NaN : num;
+  }
+  return NaN;
+}
 
-    function getTextVal(val) {
-      if (val === undefined || val === null || val === '') return '-';
-      return String(val).trim();
-    }
+function getTextVal(val) {
+  if (val === undefined || val === null || val === '') return '-';
+  return String(val).trim();
+}
 
-    function formatPopulation(val) {
-      if (val === undefined || val === null || val === '' || val === '-') return '-';
-      const cleaned = String(val).replace(/[^0-9]/g, '');
-      if (!cleaned) return String(val);
-      return Number(cleaned).toLocaleString('en-US');
-    }
+function formatPopulation(val) {
+  if (val === undefined || val === null || val === '' || val === '-') return '-';
+  const num = parseNum(val);
+  if (Number.isFinite(num)) return Math.round(num).toLocaleString('en-US');
+  const cleaned = String(val).replace(/[^0-9]/g, '');
+  if (!cleaned) return String(val);
+  return Number(cleaned).toLocaleString('en-US');
+}
 
-    function formatCurrency(val) {
-      if (val === undefined || val === null || val === '' || val === '-') return '-';
-      if (typeof val === 'string' && val.includes('Rp')) return val;
-      const num = parseNum(val);
-      if (isNaN(num)) {
-        return String(val).replace(/\./g, ',');
+function formatCurrency(val) {
+  if (val === undefined || val === null || val === '' || val === '-') return '-';
+  if (typeof val === 'string' && val.includes('Rp')) return val;
+  const num = parseNum(val);
+  if (isNaN(num)) {
+    return String(val).replace(/\./g, ',');
+  }
+  return 'Rp ' + new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(Math.round(num));
+}
+
+function getGradeVal(store) {
+  return store["Grade"] || store["Mall Grade"] || store["Mall_Grade"] || store["Grade Mall"] || store["GRADE"] || store["Store Grade"] || '';
+}
+
+function getDistanceInKm(lat1, lon1, lat2, lon2) {
+  const R = 6371;
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return R * c;
+}
+
+function formatDistance(distKm) {
+  if (distKm < 1) return `${Math.round(distKm * 1000)} m`;
+  return `${distKm.toFixed(1)} km`;
+}
+
+async function fetchJsonData(fileName) {
+  const paths = [`../output/${fileName}`, `output/${fileName}`, `./output/${fileName}`, `./${fileName}`, fileName];
+  for (const path of paths) {
+    try {
+      const res = await fetch(path);
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) return data;
       }
-      return 'Rp ' + new Intl.NumberFormat('en-US').format(num);
-    }
+    } catch (e) {}
+  }
+  return [];
+}
 
-    function getGradeVal(store) {
-      return store["Grade"] || store["Mall Grade"] || store["Mall_Grade"] || store["Grade Mall"] || store["GRADE"] || store["Store Grade"] || '';
-    }
+async function fetchOnlineIndonesiaRegions() {
+  try {
+    const provRes = await fetch('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json');
+    if (!provRes.ok) return [];
+    const provinces = await provRes.json();
 
-    function getDistanceInKm(lat1, lon1, lat2, lon2) {
-      const R = 6371;
-      const dLat = (lat2 - lat1) * Math.PI / 180;
-      const dLon = (lon2 - lon1) * Math.PI / 180;
-      const a = 
-        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
-        Math.sin(dLon / 2) * Math.sin(dLon / 2);
-      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-      return R * c;
-    }
-
-    function formatDistance(distKm) {
-      if (distKm < 1) return `${Math.round(distKm * 1000)} m`;
-      return `${distKm.toFixed(1)} km`;
-    }
-
-    async function fetchJsonData(fileName) {
-      const paths = [`../output/${fileName}`, `output/${fileName}`, `./output/${fileName}`, `./${fileName}`, fileName];
-      for (const path of paths) {
+    const regenciesPerProv = await Promise.all(
+      provinces.map(async (p) => {
         try {
-          const res = await fetch(path);
-          if (res.ok) {
-            const data = await res.json();
-            if (Array.isArray(data) && data.length > 0) return data;
-          }
-        } catch (e) {}
+          const r = await fetch(`https://www.emsifa.com/api-wilayah-indonesia/api/regencies/${p.id}.json`);
+          if (!r.ok) return [];
+          const regs = await r.json();
+          return regs.map(reg => {
+            const cityTitle = toTitleCaseID(reg.name);
+            const demo = getDemoForCity(cityTitle, { Province: toTitleCaseID(p.name) });
+            return {
+              City: cityTitle,
+              Province: demo.Province || toTitleCaseID(p.name),
+              Region: demo.Region || '',
+              Population: demo.Population || '',
+              'GDP/Year': demo['GDP/Year'] || '',
+              'GDP/Month': demo['GDP/Month'] || ''
+            };
+          });
+        } catch (e) {
+          return [];
+        }
+      })
+    );
+    return regenciesPerProv.flat();
+  } catch (e) {
+    return [];
+  }
+}
+
+function injectMasterCitiesIntoFilters() {
+  if (!Array.isArray(masterCitiesData) || !masterCitiesData.length) return;
+
+  const existingCityKeys = new Set(allStores.map(s => normCity(s.City)).filter(Boolean));
+  const existingProvSet = new Set(allStores.map(s => String(s.Province || '').trim().toLowerCase()).filter(Boolean));
+
+  masterCitiesData.forEach(item => {
+    const k = normCity(item.City);
+    if (k && !existingCityKeys.has(k)) {
+      existingCityKeys.add(k);
+      allStores.push({ ...item, Status: '__MASTER_ONLY__' });
+    }
+    const p = String(item.Province || '').trim();
+    if (p && !existingProvSet.has(p.toLowerCase())) {
+      existingProvSet.add(p.toLowerCase());
+      allStores.push({ Province: p, Status: '__MASTER_ONLY__' });
+    }
+  });
+}
+
+async function loadStoresData() {
+  const [storesData, candidatesData, demoData] = await Promise.all([
+    fetchJsonData('stores.json'),
+    fetchJsonData('mall_candidate.json'),
+    fetchJsonData('city_demographics.json')
+  ]);
+
+  buildCityDemographicsLookup(demoData);
+
+  const formattedStores = storesData.map(s => {
+    const st = String(s.Status || 'Existing').trim();
+    const demo = getDemoForCity(s.City, s);
+    return {
+      ...s,
+      Status: st,
+      Region: s.Region || demo.Region || '',
+      Province: s.Province || demo.Province || '',
+      Population: s.Population || s['POPULATION'] || s['City Population'] || demo.Population || '',
+      'GDP/Year': s['GDP/Year'] || demo['GDP/Year'] || '',
+      'GDP/Month': s['GDP/Month'] || demo['GDP/Month'] || ''
+    };
+  });
+
+  const formattedCandidates = candidatesData.map(c => {
+    const demo = getDemoForCity(c.City, c);
+    return {
+      ...c,
+      Status: 'No Store',
+      isCandidate: true,
+      Region: c.Region || demo.Region || '',
+      Province: c.Province || demo.Province || '',
+      Population: c.Population || c['POPULATION'] || c['City Population'] || demo.Population || '',
+      'GDP/Year': c['GDP/Year'] || demo['GDP/Year'] || '',
+      'GDP/Month': c['GDP/Month'] || demo['GDP/Month'] || ''
+    };
+  });
+
+  allStores = [...formattedStores, ...formattedCandidates];
+
+  if (cityDemographicsMap.size > 0) {
+    const existingKeys = new Set(allStores.map(s => normCity(s.City)).filter(Boolean));
+    cityDemographicsMap.forEach((demoRow, key) => {
+      if (key && !existingKeys.has(key)) {
+        existingKeys.add(key);
+        allStores.push({ ...demoRow, Status: '__MASTER_ONLY__' });
       }
-      return [];
+    });
+  }
+
+  const loadNotice = document.getElementById('data-notice');
+  if (loadNotice) {
+    loadNotice.hidden = storesData.length > 0;
+    if (!storesData.length) {
+      loadNotice.textContent = 'stores.json belum terbaca. Jalankan Live Server dari folder project utama agar web/ dapat mengakses ../output/stores.json.';
     }
+  }
 
-    async function loadStoresData() {
-      const storesData = await fetchJsonData('stores.json');
-      const candidatesData = await fetchJsonData('mall_candidate.json');
+  setupMultiSelects();
+  setupStatCardFilters();
+  applyFilters();
 
-      const formattedStores = storesData.map(s => {
-        let st = String(s.Status || 'Existing').trim();
-        return { ...s, Status: st };
-      });
+  const onlineRegions = await fetchOnlineIndonesiaRegions();
+  if (onlineRegions.length) {
+    masterCitiesData = onlineRegions;
+    injectMasterCitiesIntoFilters();
+    setupMultiSelects();
+  }
+}
 
-      const formattedCandidates = candidatesData.map(c => ({ ...c, Status: 'No Store', isCandidate: true }));
+loadStoresData();
 
-      allStores = [...formattedStores, ...formattedCandidates];
-      const loadNotice = document.getElementById('data-notice');
-      if (loadNotice) { loadNotice.hidden = storesData.length > 0; if (!storesData.length) loadNotice.textContent = 'stores.json belum terbaca. Jalankan Live Server dari folder project utama agar web/ dapat mengakses ../output/stores.json.'; }
-      setupMultiSelects();
-      setupStatCardFilters();
-      applyFilters();
-    }
+const filterConfigs = [
+  { id: 'ms-partner', key: 'partner', field: 'Partner', label: 'Partner' },
+  { id: 'ms-region', key: 'region', field: 'Region', label: 'Region' },
+  { id: 'ms-province', key: 'province', field: 'Province', label: 'Province' },
+  { id: 'ms-city', key: 'city', field: 'City', label: 'City' },
+  { id: 'ms-type', key: 'type', field: 'Type', label: 'Type' },
+  { id: 'ms-grade', key: 'grade', customGetter: getGradeVal, label: 'Mall Grade' }
+];
 
-    loadStoresData();
+function getFilterOptionsForConfig(cfg) {
+  return [...new Set(
+    allStores
+      .map(item => (cfg.customGetter ? cfg.customGetter(item) : item[cfg.field]))
+      .filter(Boolean)
+  )].sort((a, b) => String(a).localeCompare(String(b), 'id'));
+}
 
-    const filterConfigs = [
-      { id: 'ms-partner', key: 'partner', field: 'Partner', label: 'Partner' },
-      { id: 'ms-region', key: 'region', field: 'Region', label: 'Region' },
-      { id: 'ms-province', key: 'province', field: 'Province', label: 'Province' },
-      { id: 'ms-city', key: 'city', field: 'City', label: 'City' },
-      { id: 'ms-type', key: 'type', field: 'Type', label: 'Type' },
-      { id: 'ms-grade', key: 'grade', customGetter: getGradeVal, label: 'Mall Grade' }
-    ];
+function setupMultiSelects() {
+  filterConfigs.forEach(cfg => {
+    const container = document.getElementById(cfg.id);
+    if (!container) return;
 
-    function setupMultiSelects() {
-      filterConfigs.forEach(cfg => {
-        const container = document.getElementById(cfg.id);
-        if (!container) return;
+    const btn = container.querySelector('.multiselect-btn');
+    const dropdown = container.querySelector('.multiselect-dropdown');
+    const options = getFilterOptionsForConfig(cfg);
 
-        const btn = container.querySelector('.multiselect-btn');
-        const dropdown = container.querySelector('.multiselect-dropdown');
+    dropdown.innerHTML = `
+      <input type="text" class="dropdown-search-input" placeholder="Search ${cfg.label.toLowerCase()}...">
+      <div class="dropdown-actions">
+        <button type="button" class="dropdown-action-btn select-all">Select All</button>
+        <button type="button" class="dropdown-action-btn clear-all">Clear</button>
+      </div>
+      <div class="dropdown-options-list"></div>
+    `;
 
-        let options = [...new Set(allStores.map(item => cfg.customGetter ? cfg.customGetter(item) : item[cfg.field]).filter(Boolean))].sort();
+    const searchInput = dropdown.querySelector('.dropdown-search-input');
+    const optionsListContainer = dropdown.querySelector('.dropdown-options-list');
+    const btnSelectAll = dropdown.querySelector('.select-all');
+    const btnClearAll = dropdown.querySelector('.clear-all');
 
-        dropdown.innerHTML = `
-          <input type="text" class="dropdown-search-input" placeholder="Search ${cfg.label.toLowerCase()}...">
-          <div class="dropdown-actions">
-            <button type="button" class="dropdown-action-btn select-all">Select All</button>
-            <button type="button" class="dropdown-action-btn clear-all">Clear</button>
-          </div>
-          <div class="dropdown-options-list"></div>
-        `;
+    options.forEach(optVal => {
+      const isChecked = selectedFilters[cfg.key].some(v => v.toLowerCase() === optVal.toLowerCase());
+      const label = document.createElement('label');
+      label.className = 'multiselect-option';
+      label.innerHTML = `<input type="checkbox" value="${escapeHtmlAttr(optVal)}" ${isChecked ? 'checked' : ''}><span>${optVal}</span>`;
 
-        const searchInput = dropdown.querySelector('.dropdown-search-input');
-        const optionsListContainer = dropdown.querySelector('.dropdown-options-list');
-        const btnSelectAll = dropdown.querySelector('.select-all');
-        const btnClearAll = dropdown.querySelector('.clear-all');
-
-        options.forEach(optVal => {
-          const isChecked = selectedFilters[cfg.key].some(v => v.toLowerCase() === optVal.toLowerCase());
-          const label = document.createElement('label');
-          label.className = 'multiselect-option';
-          label.innerHTML = `<input type="checkbox" value="${optVal}" ${isChecked ? 'checked' : ''}><span>${optVal}</span>`;
-
-          const checkbox = label.querySelector('input');
-          checkbox.addEventListener('change', () => {
-            if (checkbox.checked) {
-              if (!selectedFilters[cfg.key].some(v => v.toLowerCase() === optVal.toLowerCase())) {
-                selectedFilters[cfg.key].push(optVal);
-              }
-            } else {
-              selectedFilters[cfg.key] = selectedFilters[cfg.key].filter(v => v.toLowerCase() !== optVal.toLowerCase());
-            }
-            updateBtnLabel(container, btn, cfg.label, selectedFilters[cfg.key], options);
-            applyFilters();
-          });
-          optionsListContainer.appendChild(label);
-        });
-
-        searchInput.addEventListener('input', (e) => {
-          const term = e.target.value.toLowerCase();
-          optionsListContainer.querySelectorAll('.multiselect-option').forEach(lbl => {
-            lbl.style.display = lbl.textContent.toLowerCase().includes(term) ? 'flex' : 'none';
-          });
-        });
-        searchInput.addEventListener('click', (e) => e.stopPropagation());
-
-        btnSelectAll.addEventListener('click', (e) => {
-          e.stopPropagation();
-          selectedFilters[cfg.key] = [...options];
-          optionsListContainer.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = true);
-          updateBtnLabel(container, btn, cfg.label, selectedFilters[cfg.key], options);
-          applyFilters();
-        });
-
-        btnClearAll.addEventListener('click', (e) => {
-          e.stopPropagation();
-          selectedFilters[cfg.key] = [];
-          optionsListContainer.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
-          updateBtnLabel(container, btn, cfg.label, selectedFilters[cfg.key], options);
-          applyFilters();
-        });
-
+      const checkbox = label.querySelector('input');
+      checkbox.addEventListener('change', () => {
+        if (checkbox.checked) {
+          if (!selectedFilters[cfg.key].some(v => v.toLowerCase() === optVal.toLowerCase())) {
+            selectedFilters[cfg.key].push(optVal);
+          }
+        } else {
+          selectedFilters[cfg.key] = selectedFilters[cfg.key].filter(v => v.toLowerCase() !== optVal.toLowerCase());
+        }
         updateBtnLabel(container, btn, cfg.label, selectedFilters[cfg.key], options);
-
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          document.querySelectorAll('.multiselect-dropdown').forEach(d => { if (d !== dropdown) d.classList.remove('show'); });
-          dropdown.classList.toggle('show');
-          if (dropdown.classList.contains('show')) searchInput.focus();
-        });
+        applyFilters();
       });
+      optionsListContainer.appendChild(label);
+    });
 
-      document.addEventListener('click', () => {
-        document.querySelectorAll('.multiselect-dropdown').forEach(d => d.classList.remove('show'));
+    searchInput.addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase();
+      optionsListContainer.querySelectorAll('.multiselect-option').forEach(lbl => {
+        lbl.style.display = lbl.textContent.toLowerCase().includes(term) ? 'flex' : 'none';
       });
+    });
+    searchInput.addEventListener('click', (e) => e.stopPropagation());
 
-      const mainSearchInput = document.getElementById('search-input');
-      if (mainSearchInput) mainSearchInput.addEventListener('input', () => applyFilters());
-
-      const resetBtn = document.getElementById('reset-btn');
-      if (resetBtn) resetBtn.addEventListener('click', resetFilters);
-    }
-
-    function isStatusActive(statusVal) {
-      return selectedFilters.status.some(s => s.toLowerCase() === statusVal.toLowerCase());
-    }
-
-    function toggleStatusFilter(statusVal) {
-      if (isStatusActive(statusVal)) {
-        selectedFilters.status = selectedFilters.status.filter(s => s.toLowerCase() !== statusVal.toLowerCase());
-      } else {
-        selectedFilters.status.push(statusVal);
-      }
-      syncStatCardsUI();
+    btnSelectAll.addEventListener('click', (e) => {
+      e.stopPropagation();
+      selectedFilters[cfg.key] = [...options];
+      optionsListContainer.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = true);
+      updateBtnLabel(container, btn, cfg.label, selectedFilters[cfg.key], options);
       applyFilters();
-    }
+    });
 
-    function syncStatCardsUI() {
-      document.querySelectorAll('.stat-card.clickable-stat[data-stat]').forEach(card => {
-        const statType = card.getAttribute('data-stat');
-        const active = isStatusActive(statType);
-        card.classList.toggle('stat-active', active);
-        card.classList.toggle('stat-inactive', !active);
+    btnClearAll.addEventListener('click', (e) => {
+      e.stopPropagation();
+      selectedFilters[cfg.key] = [];
+      optionsListContainer.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+      updateBtnLabel(container, btn, cfg.label, selectedFilters[cfg.key], options);
+      applyFilters();
+    });
+
+    updateBtnLabel(container, btn, cfg.label, selectedFilters[cfg.key], options);
+
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      document.querySelectorAll('.multiselect-dropdown').forEach(d => {
+        if (d !== dropdown) d.classList.remove('show');
       });
+      dropdown.classList.toggle('show');
+      if (dropdown.classList.contains('show')) searchInput.focus();
+    };
+  });
+
+  if (!filterListenersBound) {
+    filterListenersBound = true;
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.multiselect-dropdown').forEach(d => d.classList.remove('show'));
+    });
+
+    const mainSearchInput = document.getElementById('search-input');
+    if (mainSearchInput) mainSearchInput.addEventListener('input', () => applyFilters());
+
+    const resetBtn = document.getElementById('reset-btn');
+    if (resetBtn) resetBtn.addEventListener('click', resetFilters);
+  }
+}
+
+function isStatusActive(statusVal) {
+  return selectedFilters.status.some(s => s.toLowerCase() === statusVal.toLowerCase());
+}
+
+function toggleStatusFilter(statusVal) {
+  if (isStatusActive(statusVal)) {
+    selectedFilters.status = selectedFilters.status.filter(s => s.toLowerCase() !== statusVal.toLowerCase());
+  } else {
+    selectedFilters.status.push(statusVal);
+  }
+  syncStatCardsUI();
+  applyFilters();
+}
+
+function syncStatCardsUI() {
+  document.querySelectorAll('.stat-card.clickable-stat[data-stat]').forEach(card => {
+    const statType = card.getAttribute('data-stat');
+    const active = isStatusActive(statType);
+    card.classList.toggle('stat-active', active);
+    card.classList.toggle('stat-inactive', !active);
+  });
+}
+
+function setupStatCardFilters() {
+  document.querySelectorAll('.stat-card.clickable-stat[data-stat]').forEach(card => {
+    card.addEventListener('click', () => {
+      const statType = card.getAttribute('data-stat');
+      toggleStatusFilter(statType);
+    });
+  });
+  syncStatCardsUI();
+}
+
+function updateBtnLabel(container, btn, defaultLabel, selectedArray, totalOptions = []) {
+  const span = btn.querySelector('span');
+  if (!span) return;
+
+  const activeCount = totalOptions.length > 0
+    ? totalOptions.filter(opt => selectedArray.some(sel => sel.toLowerCase() === opt.toLowerCase())).length
+    : selectedArray.length;
+
+  if (activeCount > 0) {
+    container.classList.add('has-active');
+  } else {
+    container.classList.remove('has-active');
+  }
+  btn.setAttribute('aria-pressed', activeCount > 0 ? 'true' : 'false');
+
+  if (activeCount === 0) {
+    span.textContent = defaultLabel;
+  } else if (activeCount === 1) {
+    const matchedOpt = totalOptions.find(opt => selectedArray.some(sel => sel.toLowerCase() === opt.toLowerCase())) || selectedArray[0];
+    span.textContent = matchedOpt;
+  } else {
+    span.textContent = `${defaultLabel} (${activeCount})`;
+  }
+}
+
+async function fetchCityPolygonOnline(cityName, provinceName = '') {
+  const normalizedLabel = normalizeCityText(cityName)
+    .replace(/\b\w/g, c => c.toUpperCase());
+  const cacheKey = `${normCity(cityName)}|${String(provinceName || '').toLowerCase()}`;
+  if (onlineGeoCache.has(cacheKey)) return onlineGeoCache.get(cacheKey);
+
+  const query = [normalizedLabel || cityName, provinceName, 'Indonesia'].filter(Boolean).join(', ');
+  const url = `https://nominatim.openstreetmap.org/search?format=json&polygon_geojson=1&limit=1&q=${encodeURIComponent(query)}`;
+
+  try {
+    const res = await fetch(url, { headers: { 'Accept-Language': 'id' } });
+    if (!res.ok) return null;
+    const data = await res.json();
+    const hit = data?.[0];
+    if (hit && hit.geojson && (hit.geojson.type === 'Polygon' || hit.geojson.type === 'MultiPolygon')) {
+      const feature = {
+        type: 'Feature',
+        properties: { City: cityName, Province: provinceName },
+        geometry: hit.geojson
+      };
+      onlineGeoCache.set(cacheKey, feature);
+      return feature;
     }
+  } catch (e) {}
+  onlineGeoCache.set(cacheKey, null);
+  return null;
+}
 
-    function setupStatCardFilters() {
-      document.querySelectorAll('.stat-card.clickable-stat[data-stat]').forEach(card => {
-        card.addEventListener('click', () => {
-          const statType = card.getAttribute('data-stat');
-          toggleStatusFilter(statType);
-        });
-      });
-      syncStatCardsUI();
+async function renderSelectedCityBoundaryAndInfo(matches = []) {
+  if (cityBoundaryLayer) {
+    map.removeLayer(cityBoundaryLayer);
+    cityBoundaryLayer = null;
+  }
+
+  const panel = document.getElementById('city-demo-panel');
+  const activeCities = selectedFilters.city || [];
+  if (!activeCities.length) {
+    if (panel) panel.hidden = true;
+    return;
+  }
+
+  if (panel) {
+    panel.hidden = false;
+    const titleEl = document.getElementById('demo-city-title');
+    const provEl = document.getElementById('demo-city-prov');
+    const popEl = document.getElementById('demo-pop');
+    const gdpYEl = document.getElementById('demo-gdp-y');
+    const gdpMEl = document.getElementById('demo-gdp-m');
+    const storesEl = document.getElementById('demo-stores');
+
+    if (activeCities.length === 1) {
+      const selectedCityName = activeCities[0];
+      const matchedStore = matches.find(s => normCity(s.City) === normCity(selectedCityName)) || matches[0] || {};
+      const demo = getDemoForCity(selectedCityName, matchedStore);
+
+      if (titleEl) titleEl.textContent = selectedCityName;
+      if (provEl) provEl.textContent = demo.Province || matchedStore.Province || '-';
+      if (popEl) popEl.textContent = formatPopulation(demo.Population);
+      if (gdpYEl) gdpYEl.textContent = formatCurrency(demo['GDP/Year']);
+      if (gdpMEl) gdpMEl.textContent = formatCurrency(demo['GDP/Month']);
+    } else {
+      if (titleEl) titleEl.textContent = `${activeCities.length} Cities Selected`;
+      if (provEl) provEl.textContent = activeCities.join(', ');
+      if (popEl) popEl.textContent = '-';
+      if (gdpYEl) gdpYEl.textContent = '-';
+      if (gdpMEl) gdpMEl.textContent = '-';
     }
+    if (storesEl) storesEl.textContent = String(matches.length);
+  }
 
-    function updateBtnLabel(container, btn, defaultLabel, selectedArray, totalOptions = []) {
-      const span = btn.querySelector('span');
-      if (!span) return;
-      
-      const activeCount = totalOptions.length > 0 
-        ? totalOptions.filter(opt => selectedArray.some(sel => sel.toLowerCase() === opt.toLowerCase())).length 
-        : selectedArray.length;
+  const citiesToDraw = activeCities.slice(0, 5);
+  const features = (
+    await Promise.all(
+      citiesToDraw.map(cName => {
+        const demo = getDemoForCity(cName);
+        return fetchCityPolygonOnline(cName, demo.Province || '');
+      })
+    )
+  ).filter(Boolean);
 
-      if (activeCount > 0) {
-        container.classList.add('has-active');
-      } else {
-        container.classList.remove('has-active');
+  if (features.length) {
+    cityBoundaryLayer = L.geoJSON(
+      { type: 'FeatureCollection', features },
+      {
+        style: {
+          color: '#ff6900',
+          weight: 2.5,
+          fillColor: '#ff6900',
+          fillOpacity: 0.08
+        }
       }
-      btn.setAttribute('aria-pressed', activeCount > 0 ? 'true' : 'false');
+    ).addTo(map);
 
-      if (activeCount === 0) {
-        span.textContent = defaultLabel;
-      } else if (activeCount === 1) {
-        const matchedOpt = totalOptions.find(opt => selectedArray.some(sel => sel.toLowerCase() === opt.toLowerCase())) || selectedArray[0];
-        span.textContent = matchedOpt;
-      } else {
-        span.textContent = `${defaultLabel} (${activeCount})`;
-      }
+    const b = cityBoundaryLayer.getBounds();
+    if (b.isValid()) {
+      map.fitBounds(b, { padding: [30, 30], maxZoom: 12 });
+    }
+  }
+}
+
+document.addEventListener('click', (e) => {
+  if (e.target && e.target.id === 'btn-hide-city-demo') {
+    const panel = document.getElementById('city-demo-panel');
+    if (panel) panel.hidden = true;
+    if (cityBoundaryLayer) {
+      map.removeLayer(cityBoundaryLayer);
+      cityBoundaryLayer = null;
+    }
+  }
+});
+
+function applyFilters(isReset = false) {
+  const searchInput = document.getElementById('search-input');
+  const searchVal = normalizeCityText(searchInput ? searchInput.value : '');
+
+  filteredStores = allStores.filter(store => {
+    if (store.Status === '__MASTER_ONLY__') return false;
+
+    const storeName = store["Store Name"] || store["Mall Name"] || store["Name"] || '';
+    const storeGrade = getGradeVal(store);
+    const storeStatus = store["Status"] || 'No Store';
+    const storeCityNorm = normalizeCityText(store["City"] || '');
+
+    const matchSearch = !searchVal ||
+      normalizeCityText(storeName).includes(searchVal) ||
+      normalizeCityText(store["Partner"] || '').includes(searchVal) ||
+      storeCityNorm.includes(searchVal) ||
+      normalizeCityText(storeGrade).includes(searchVal);
+
+    const matchPartner = selectedFilters.partner.length === 0 || selectedFilters.partner.some(v => v.toLowerCase() === (store["Partner"] || '').toLowerCase());
+    const matchRegion = selectedFilters.region.length === 0 || selectedFilters.region.some(v => v.toLowerCase() === (store["Region"] || '').toLowerCase());
+    const matchProvince = selectedFilters.province.length === 0 || selectedFilters.province.some(v => v.toLowerCase() === (store["Province"] || '').toLowerCase());
+    const matchCity = selectedFilters.city.length === 0 || selectedFilters.city.some(v => normCity(v) === normCity(store["City"]));
+    const matchType = selectedFilters.type.length === 0 || selectedFilters.type.some(v => v.toLowerCase() === (store["Type"] || '').toLowerCase());
+    const matchGrade = selectedFilters.grade.length === 0 || selectedFilters.grade.some(v => v.toLowerCase() === storeGrade.toLowerCase());
+    const matchStatus = selectedFilters.status.length > 0 && selectedFilters.status.some(st => st.toLowerCase() === storeStatus.toLowerCase());
+
+    return matchSearch && matchPartner && matchRegion && matchProvince && matchCity && matchType && matchGrade && matchStatus;
+  });
+
+  closeRightPanel();
+  updateDashboard();
+  renderSelectedCityBoundaryAndInfo(filteredStores);
+
+  if (isReset || isDefaultFilterState()) {
+    map.setView([-2.548926, 118.014863], 5, { duration: 1.5 });
+  } else {
+    autoZoomToFilteredStores();
+  }
+}
+
+function isDefaultFilterState() {
+  const searchInput = document.getElementById('search-input');
+  const hasSearch = searchInput && searchInput.value.trim() !== '';
+  return !hasSearch && selectedFilters.region.length === 0 && selectedFilters.city.length === 0 && selectedFilters.partner.length === 0 && selectedFilters.province.length === 0 && selectedFilters.type.length === 0 && selectedFilters.grade.length === 0;
+}
+
+function autoZoomToFilteredStores() {
+  if (filteredStores.length === 0) return;
+  const validCoords = filteredStores
+    .map(store => {
+      const lat = parseNum(store["Latitude"]);
+      const lng = parseNum(store["Longitude"]);
+      return (!isNaN(lat) && !isNaN(lng)) ? [lat, lng] : null;
+    })
+    .filter(Boolean);
+
+  if (validCoords.length === 0) return;
+
+  if (validCoords.length === 1) {
+    map.flyTo(validCoords[0], 14, { duration: 1.5 });
+  } else {
+    const bounds = L.latLngBounds(validCoords);
+    map.flyToBounds(bounds, { padding: [50, 50], maxZoom: 13, duration: 1.5 });
+  }
+}
+
+function resetFilters() {
+  const searchInput = document.getElementById('search-input');
+  if (searchInput) searchInput.value = '';
+
+  filterConfigs.forEach(cfg => {
+    selectedFilters[cfg.key] = [];
+    const container = document.getElementById(cfg.id);
+    if (container) {
+      const options = getFilterOptionsForConfig(cfg);
+      updateBtnLabel(container, container.querySelector('.multiselect-btn'), cfg.label, selectedFilters[cfg.key], options);
+      container.querySelectorAll('input[type="checkbox"]').forEach(cb => { cb.checked = false; });
+    }
+  });
+
+  selectedFilters.status = [...DEFAULT_ACTIVE_STATUSES];
+  syncStatCardsUI();
+
+  if (cityBoundaryLayer) {
+    map.removeLayer(cityBoundaryLayer);
+    cityBoundaryLayer = null;
+  }
+  const demoPanel = document.getElementById('city-demo-panel');
+  if (demoPanel) demoPanel.hidden = true;
+
+  map.closePopup();
+  activePopupMarker = null;
+  closeRightPanel();
+
+  applyFilters(true);
+}
+
+function updateDashboard() {
+  const existing  = filteredStores.filter(s => String(s["Status"]).toLowerCase() === 'existing').length;
+  const progress  = filteredStores.filter(s => String(s["Status"]).toLowerCase() === 'progress').length;
+  const stat2027  = filteredStores.filter(s => String(s["Status"]).toLowerCase() === '2027').length;
+  const noStore   = filteredStores.filter(s => String(s["Status"]).toLowerCase() === 'no store').length;
+  const suspended = filteredStores.filter(s => String(s["Status"]).toLowerCase() === 'suspended').length;
+  const totalDisplayed = filteredStores.length;
+
+  document.getElementById('stat-total').textContent = totalDisplayed;
+  document.getElementById('stat-existing').textContent = existing;
+  document.getElementById('stat-progress').textContent = progress;
+  document.getElementById('stat-2027').textContent = stat2027;
+  document.getElementById('stat-nostore').textContent = noStore;
+  document.getElementById('stat-suspended').textContent = suspended;
+  document.getElementById('stores-found-text').textContent = `${totalDisplayed} location found`;
+
+  renderStoreList();
+  renderMarkers();
+}
+
+function renderStoreList() {
+  const listContainer = document.getElementById('store-list');
+  if (!listContainer) return;
+  listContainer.innerHTML = '';
+
+  filteredStores.forEach((store, index) => {
+    const status = store["Status"] || 'No Store';
+    const stUpper = status.toUpperCase();
+    let badgeClass = 'badge-nostore';
+    if (stUpper.includes('SUSPENDED')) {
+      badgeClass = 'badge-suspended';
+    } else if (stUpper.includes('EXISTING')) {
+      badgeClass = 'badge-existing';
+    } else if (stUpper.includes('2027')) {
+      badgeClass = 'badge-2027';
+    } else if (stUpper.includes('PROGRESS')) {
+      badgeClass = 'badge-progress';
     }
 
-    function applyFilters(isReset = false) {
-      const searchInput = document.getElementById('search-input');
-      const searchVal = searchInput ? searchInput.value.toLowerCase() : '';
+    const storeGrade = getGradeVal(store);
+    const gradeBadgeHtml = storeGrade ? `<span class="badge" style="background:#e0e7ff; color:#3730a3;">${storeGrade}</span>` : '';
+    const name = store["Store Name"] || store["Mall Name"] || store["Name"] || 'Xiaomi Store';
 
-      filteredStores = allStores.filter(store => {
-        const storeName = store["Store Name"] || store["Mall Name"] || store["Name"] || '';
-        const storeGrade = getGradeVal(store);
-        const storeStatus = store["Status"] || 'No Store';
+    const lat = parseNum(store["Latitude"]);
+    const lng = parseNum(store["Longitude"]);
 
-        const matchSearch = !searchVal || 
-          storeName.toLowerCase().includes(searchVal) ||
-          (store["Partner"] || '').toLowerCase().includes(searchVal) ||
-          (store["City"] || '').toLowerCase().includes(searchVal) ||
-          storeGrade.toLowerCase().includes(searchVal);
+    const demo = getDemoForCity(store["City"], store);
+    const populationFormatted = formatPopulation(demo.Population);
 
-        const matchPartner = selectedFilters.partner.length === 0 || selectedFilters.partner.some(v => v.toLowerCase() === (store["Partner"] || '').toLowerCase());
-        const matchRegion = selectedFilters.region.length === 0 || selectedFilters.region.some(v => v.toLowerCase() === (store["Region"] || '').toLowerCase());
-        const matchProvince = selectedFilters.province.length === 0 || selectedFilters.province.some(v => v.toLowerCase() === (store["Province"] || '').toLowerCase());
-        const matchCity = selectedFilters.city.length === 0 || selectedFilters.city.some(v => v.toLowerCase() === (store["City"] || '').toLowerCase());
-        const matchType = selectedFilters.type.length === 0 || selectedFilters.type.some(v => v.toLowerCase() === (store["Type"] || '').toLowerCase());
-        const matchGrade = selectedFilters.grade.length === 0 || selectedFilters.grade.some(v => v.toLowerCase() === storeGrade.toLowerCase());
-        const matchStatus = selectedFilters.status.length > 0 && selectedFilters.status.some(st => st.toLowerCase() === storeStatus.toLowerCase());
-
-        return matchSearch && matchPartner && matchRegion && matchProvince && matchCity && matchType && matchGrade && matchStatus;
-      });
-
-      closeRightPanel();
-      updateDashboard();
-
-      if (isReset || isDefaultFilterState()) {
-        map.setView([-2.548926, 118.014863], 5, { duration: 1.5 });
-      } else {
-        autoZoomToFilteredStores();
-      }
+    let mapsLink = getTextVal(store['Google Maps Link']);
+    if (mapsLink === '-' || mapsLink.startsWith('1all')) {
+      mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name} ${store["City"] || ''}`.trim())}`;
     }
+    const mapsBtnHtml = `<div class="maps-link-container"><a href="${escapeHtmlAttr(mapsLink)}" target="_blank" rel="noopener noreferrer" class="btn-maps-link">📍 Maps Link</a></div>`;
 
-    function isDefaultFilterState() {
-      const searchInput = document.getElementById('search-input');
-      const hasSearch = searchInput && searchInput.value.trim() !== '';
-      return !hasSearch && selectedFilters.region.length === 0 && selectedFilters.city.length === 0 && selectedFilters.partner.length === 0 && selectedFilters.province.length === 0 && selectedFilters.type.length === 0 && selectedFilters.grade.length === 0;
-    }
+    const safePhotoUrl = escapeHtmlAttr(getStorePhotoSrc(store));
+    const card = document.createElement('div');
+    card.className = 'store-card';
+    card.id = `store-card-${index}`;
+    card.innerHTML = `
+      <div class="store-photo">
+        <img class="store-photo-image" src="${safePhotoUrl}" alt="Xiaomi showroom" loading="lazy" onerror="this.onerror=null;this.src=window.DEFAULT_STORE_PHOTO;">
+        <span class="photo-kicker"><i></i> STORE VISUAL</span>
+        <div class="photo-badges"><span class="badge ${badgeClass}">${status}</span>${gradeBadgeHtml}</div>
+        <span class="photo-index">${String(index + 1).padStart(2, '0')}</span>
+      </div>
+      <div class="store-card-body">
+        <div class="card-header">
+          <div class="card-title">${name}</div>
+        </div>
+        <div class="card-partner"><span class="meta-icon">▦</span>${store["Partner"] || 'Partner not specified'}</div>
+        <div class="card-address"><span class="meta-icon">⌖</span>${store["City"] || ''}${store["Province"] ? ', ' + store["Province"] : ''}</div>
+        <div class="store-card-footer">
+          <div class="population-block"><span>City population</span><strong>${populationFormatted}</strong></div>
+          ${mapsBtnHtml.replace('maps-link-container', 'maps-link-container compact-map-link')}
+        </div>
+      </div>
+    `;
 
-    function autoZoomToFilteredStores() {
-      if (filteredStores.length === 0) return;
-      const validCoords = filteredStores
-        .map(store => {
-          const lat = parseNum(store["Latitude"]);
-          const lng = parseNum(store["Longitude"]);
-          return (!isNaN(lat) && !isNaN(lng)) ? [lat, lng] : null;
-        })
-        .filter(Boolean);
-
-      if (validCoords.length === 0) return;
-
-      if (validCoords.length === 1) {
-        map.flyTo(validCoords[0], 14, { duration: 1.5 });
-      } else {
-        const bounds = L.latLngBounds(validCoords);
-        map.flyToBounds(bounds, { padding: [50, 50], maxZoom: 13, duration: 1.5 });
-      }
-    }
-
-    function resetFilters() {
-      const searchInput = document.getElementById('search-input');
-      if (searchInput) searchInput.value = '';
-
-      filterConfigs.forEach(cfg => {
-        selectedFilters[cfg.key] = [];
-        const container = document.getElementById(cfg.id);
-        if (container) {
-          let options = [...new Set(allStores.map(item => cfg.customGetter ? cfg.customGetter(item) : item[cfg.field]).filter(Boolean))].sort();
-          updateBtnLabel(container, container.querySelector('.multiselect-btn'), cfg.label, selectedFilters[cfg.key], options);
-          container.querySelectorAll('input[type="checkbox"]').forEach(cb => { cb.checked = false; });
+    card.addEventListener('click', (e) => {
+      if (e.target.tagName === 'A') return;
+      if (!isNaN(lat) && !isNaN(lng)) {
+        map.flyTo([lat, lng], 14);
+        if (selectedFilters.city.length > 0) {
+          drawDistanceLinesFromPoint(lat, lng, 'Store Propose');
         }
-      });
-
-      selectedFilters.status = [...DEFAULT_ACTIVE_STATUSES];
-      syncStatCardsUI();
-
-      map.closePopup();
-      activePopupMarker = null;
-      closeRightPanel();
-      
-      applyFilters(true);
-    }
-
-    function updateDashboard() {
-      const existing  = filteredStores.filter(s => String(s["Status"]).toLowerCase() === 'existing').length;
-      const progress  = filteredStores.filter(s => String(s["Status"]).toLowerCase() === 'progress').length;
-      const stat2027   = filteredStores.filter(s => String(s["Status"]).toLowerCase() === '2027').length;
-      const noStore   = filteredStores.filter(s => String(s["Status"]).toLowerCase() === 'no store').length;
-      const suspended = filteredStores.filter(s => String(s["Status"]).toLowerCase() === 'suspended').length;
-      const totalDisplayed = filteredStores.length;
-
-      document.getElementById('stat-total').textContent = totalDisplayed;
-      document.getElementById('stat-existing').textContent = existing;
-      document.getElementById('stat-progress').textContent = progress;
-      document.getElementById('stat-2027').textContent = stat2027;
-      document.getElementById('stat-nostore').textContent = noStore;
-      document.getElementById('stat-suspended').textContent = suspended;
-      document.getElementById('stores-found-text').textContent = `${totalDisplayed} location found`;
-
-      renderStoreList();
-      renderMarkers();
-    }
-
-    function renderStoreList() {
-      const listContainer = document.getElementById('store-list');
-      if (!listContainer) return;
-      listContainer.innerHTML = '';
-
-      filteredStores.forEach((store, index) => {
-        const status = store["Status"] || 'No Store';
-        const stUpper = status.toUpperCase();
-        let badgeClass = 'badge-nostore';
-        if (stUpper.includes('SUSPENDED')) {
-          badgeClass = 'badge-suspended';
-        } else if (stUpper.includes('EXISTING')) {
-          badgeClass = 'badge-existing';
-        } else if (stUpper.includes('2027')) {
-          badgeClass = 'badge-2027';
-        } else if (stUpper.includes('PROGRESS')) {
-          badgeClass = 'badge-progress';
-        }
-
-        const storeGrade = getGradeVal(store);
-        const gradeBadgeHtml = storeGrade ? `<span class="badge" style="background:#e0e7ff; color:#3730a3;">${storeGrade}</span>` : '';
-        const name = store["Store Name"] || store["Mall Name"] || store["Name"] || 'Xiaomi Store';
-
-        const lat = parseNum(store["Latitude"]);
-        const lng = parseNum(store["Longitude"]);
-        
-        const populationRaw = store['Population'] || store['POPULATION'] || store['City Population'];
-        const populationFormatted = formatPopulation(populationRaw);
-
-        let mapsLink = getTextVal(store['Google Maps Link']);
-        if (mapsLink === '-' || mapsLink.startsWith('1all')) {
-          mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name}${store["City"] || ''}`.trim())}`;
-        }
-        const mapsBtnHtml = `<div class="maps-link-container"><a href="${mapsLink}" target="_blank" rel="noopener noreferrer" class="btn-maps-link">📍 Maps Link</a></div>`;
-
-        const card = document.createElement('div');
-        card.className = 'store-card';
-        card.id = `store-card-${index}`;
-        const photoUrl = store['Photo URL'] || store['Image URL'] || store['Image'] || DEFAULT_STORE_PHOTO;
-        const safePhotoUrl = String(photoUrl).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '%3C');
-        card.innerHTML = `
-          <div class="store-photo">
-            <img class="store-photo-image" src="${safePhotoUrl}" alt="Xiaomi showroom" loading="lazy" onerror="this.onerror=null;this.src=window.DEFAULT_STORE_PHOTO">
-            <span class="photo-kicker"><i></i> STORE VISUAL</span>
-            <div class="photo-badges"><span class="badge ${badgeClass}">${status}</span>${gradeBadgeHtml}</div>
-            <span class="photo-index">${String(index + 1).padStart(2,'0')}</span>
-          </div>
-          <div class="store-card-body">
-            <div class="card-header">
-              <div class="card-title">${name}</div>
-            </div>
-            <div class="card-partner"><span class="meta-icon">▦</span>${store["Partner"] || 'Partner not specified'}</div>
-            <div class="card-address"><span class="meta-icon">⌖</span>${store["City"] || ''}${store["Province"] ? ', ' + store["Province"] : ''}</div>
-            <div class="store-card-footer">
-              <div class="population-block"><span>City population</span><strong>${populationFormatted}</strong></div>
-              ${mapsBtnHtml.replace('maps-link-container','maps-link-container compact-map-link')}
-            </div>
-          </div>
-        `;
-
-        card.addEventListener('click', (e) => {
-          if (e.target.tagName === 'A') return;
-          if (!isNaN(lat) && !isNaN(lng)) {
-            map.flyTo([lat, lng], 14);
-            if (selectedFilters.city.length > 0) {
-              drawDistanceLinesFromPoint(lat, lng, 'Store Propose');
-            }
-          }
-        });
-
-        listContainer.appendChild(card);
-      });
-    }
-
-    function renderMarkers() {
-      const hasOpenPopup = markersLayer.getLayers().some(m => m.isPopupOpen());
-      if (hasOpenPopup) return;
-
-      markersLayer.clearLayers();
-      const currentZoom = map.getZoom();
-
-      filteredStores.forEach((store, index) => {
-        const lat = parseNum(store["Latitude"]);
-        const lng = parseNum(store["Longitude"]);
-        if (isNaN(lat) || isNaN(lng)) return;
-
-        const marker = L.marker([lat, lng], { icon: createMapPinIcon(store["Status"], currentZoom) });
-        const name = store["Store Name"] || store["Mall Name"] || store["Name"] || 'Xiaomi Store';
-        const partner = store["Partner"] || '-';
-        const storeGrade = getGradeVal(store);
-        
-        const address = getTextVal(store["Address"]);
-        const storeSize = getTextVal(store["Store Size"]);
-        const rawCost = parseNum(store["Rental Cost"]);
-        const rentalCost = !isNaN(rawCost) ? `Rp ${new Intl.NumberFormat('id-ID').format(rawCost)}` : getTextVal(store["Rental Cost"]);
-        
-        const populationRaw = store['Population'] || store['POPULATION'] || store['City Population'];
-        const populationFormatted = formatPopulation(populationRaw);
-
-        const gdpYear = formatCurrency(store['GDP/Year']);
-        const gdpMonth = formatCurrency(store['GDP/Month']);
-
-        let mapsLink = getTextVal(store['Google Maps Link']);
-        if (mapsLink === '-' || mapsLink.startsWith('1all')) {
-          mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name}${store["City"] || ''}`.trim())}`;
-        }
-        const mapsBtnHtml = `<div class="maps-link-container" style="margin-top:4px;"><a href="${mapsLink}" target="_blank" rel="noopener noreferrer" class="btn-maps-link">📍 Maps Link</a></div>`;
-
-        marker.bindTooltip(`
-          <div style="font-weight: 700; font-size: 11px; color: #0f172a; white-space: nowrap;">${name}</div>
-          <div style="font-size: 9.5px; color: #64748b; margin-top: 1px; white-space: nowrap;">🏢 ${partner}</div>
-        `, {
-          direction: 'top', offset: [0, -25], className: 'store-hover-tooltip', permanent: false, interactive: false
-        });
-
-        const popupPhoto = store['Photo URL'] || store['Image URL'] || store['Image'] || DEFAULT_STORE_PHOTO;
-        const safePopupPhoto = String(popupPhoto).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '%3C');
-        marker.bindPopup(`
-          <div class="map-popup-photo"><img src="${safePopupPhoto}" alt="Xiaomi showroom" onerror="this.onerror=null;this.src=window.DEFAULT_STORE_PHOTO"></div>
-          <div style="font-weight:bold; font-size:14px; margin-bottom:4px; color:#0f172a;">${name}</div>
-          <div style="font-size:11px; color:#64748b; margin-bottom:6px;">${address}</div>
-          ${mapsBtnHtml}
-          <div style="font-size:11px; line-height:1.5; margin-top:6px; border-top:1px dashed #e2e8f0; padding-top:6px; color:#334155;">
-            <b>Partner:</b> ${partner}<br>
-            <b>Status:</b> ${store["Status"] || '-'}<br>
-            <b>Mall Grade:</b> ${storeGrade || '-'}<br>
-            <b>Store Size:</b> ${storeSize} m²<br>
-            <b>Rental Cost:</b> ${rentalCost}<br>
-            <b>City Population:</b> ${populationFormatted}<br>
-            <b>GDP/Year:</b> ${gdpYear}<br>
-            <b>GDP/Month:</b> ${gdpMonth}
-          </div>
-        `, { autoClose: false, closeOnClick: false });
-
-        marker.on('mouseover', function () {
-          if (!this.isPopupOpen()) {
-            this.openTooltip();
-          }
-        });
-
-        marker.on('mouseout', function () {
-          this.closeTooltip();
-        });
-
-        marker.on('click', () => {
-          activePopupMarker = marker;
-          marker.closeTooltip();
-          marker.openPopup();
-          map.flyTo([lat, lng], 14);
-
-          const cardEl = document.getElementById(`store-card-${index}`);
-          if (cardEl) {
-            cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            
-            document.querySelectorAll('.store-card').forEach(c => c.classList.remove('highlight-card'));
-            cardEl.classList.add('highlight-card');
-            setTimeout(() => {
-              cardEl.classList.remove('highlight-card');
-            }, 2500);
-          }
-
-          if (selectedFilters.city.length > 0) {
-            drawDistanceLinesFromPoint(lat, lng, name);
-          }
-        });
-
-        marker.on('popupclose', () => {
-          if (activePopupMarker === marker) {
-            activePopupMarker = null;
-          }
-        });
-
-        markersLayer.addLayer(marker);
-      });
-    }
-
-    map.on('zoomend', () => {
-      const hasOpenPopup = markersLayer.getLayers().some(m => m.isPopupOpen());
-      if (hasOpenPopup && activePopupMarker) {
-        if (!activePopupMarker.isPopupOpen()) {
-          activePopupMarker.openPopup();
-        }
-      } else {
-        renderMarkers();
       }
     });
 
-    map.on('click', function(e) {
-      map.closePopup();
-      activePopupMarker = null;
+    listContainer.appendChild(card);
+  });
+}
 
-      if (selectedFilters.city.length === 0) {
-        return;
-      }
-      
-      const clickedLat = e.latlng.lat;
-      const clickedLng = e.latlng.lng;
-      drawDistanceLinesFromPoint(clickedLat, clickedLng, 'Store Propose');
+function renderMarkers() {
+  const hasOpenPopup = markersLayer.getLayers().some(m => m.isPopupOpen());
+  if (hasOpenPopup) return;
+
+  markersLayer.clearLayers();
+  const currentZoom = map.getZoom();
+
+  filteredStores.forEach((store, index) => {
+    const lat = parseNum(store["Latitude"]);
+    const lng = parseNum(store["Longitude"]);
+    if (isNaN(lat) || isNaN(lng)) return;
+
+    const marker = L.marker([lat, lng], { icon: createMapPinIcon(store["Status"], currentZoom) });
+    const name = store["Store Name"] || store["Mall Name"] || store["Name"] || 'Xiaomi Store';
+    const partner = store["Partner"] || '-';
+    const storeGrade = getGradeVal(store);
+
+    const address = getTextVal(store["Address"]);
+    const storeSize = getTextVal(store["Store Size"]);
+    const rawCost = parseNum(store["Rental Cost"]);
+    const rentalCost = !isNaN(rawCost) ? `Rp ${new Intl.NumberFormat('id-ID').format(rawCost)}` : getTextVal(store["Rental Cost"]);
+
+    const demo = getDemoForCity(store["City"], store);
+    const populationFormatted = formatPopulation(demo.Population);
+    const gdpYear = formatCurrency(demo['GDP/Year']);
+    const gdpMonth = formatCurrency(demo['GDP/Month']);
+
+    let mapsLink = getTextVal(store['Google Maps Link']);
+    if (mapsLink === '-' || mapsLink.startsWith('1all')) {
+      mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name} ${store["City"] || ''}`.trim())}`;
+    }
+    const mapsBtnHtml = `<div class="maps-link-container" style="margin-top:4px;"><a href="${escapeHtmlAttr(mapsLink)}" target="_blank" rel="noopener noreferrer" class="btn-maps-link">📍 Maps Link</a></div>`;
+
+    marker.bindTooltip(`
+      <div style="font-weight: 700; font-size: 11px; color: #0f172a; white-space: nowrap;">${name}</div>
+      <div style="font-size: 9.5px; color: #64748b; margin-top: 1px; white-space: nowrap;">🏢 ${partner}</div>
+    `, {
+      direction: 'top', offset: [0, -25], className: 'store-hover-tooltip', permanent: false, interactive: false
     });
 
-    function drawDistanceLinesFromPoint(lat, lng, pointTitle) {
-      if (customClickMarker) {
-        map.removeLayer(customClickMarker);
+    const safePopupPhoto = escapeHtmlAttr(getStorePhotoSrc(store));
+    marker.bindPopup(`
+      <div class="map-popup-photo"><img src="${safePopupPhoto}" alt="Xiaomi showroom" onerror="this.onerror=null;this.src=window.DEFAULT_STORE_PHOTO;"></div>
+      <div style="font-weight:bold; font-size:14px; margin-bottom:4px; color:#0f172a;">${name}</div>
+      <div style="font-size:11px; color:#64748b; margin-bottom:6px;">${address}</div>
+      ${mapsBtnHtml}
+      <div style="font-size:11px; line-height:1.5; margin-top:6px; border-top:1px dashed #e2e8f0; padding-top:6px; color:#334155;">
+        <b>Partner:</b> ${partner}<br>
+        <b>Status:</b> ${store["Status"] || '-'}<br>
+        <b>Mall Grade:</b> ${storeGrade || '-'}<br>
+        <b>Store Size:</b> ${storeSize} m²<br>
+        <b>Rental Cost:</b> ${rentalCost}<br>
+        <b>City Population:</b> ${populationFormatted}<br>
+        <b>GDP/Year:</b> ${gdpYear}<br>
+        <b>GDP/Month:</b> ${gdpMonth}
+      </div>
+    `, { autoClose: false, closeOnClick: false });
+
+    marker.on('mouseover', function () {
+      if (!this.isPopupOpen()) {
+        this.openTooltip();
       }
-      connectionLinesGroup.clearLayers();
+    });
 
-      const xiaomiLogoHtml = `
-        <div style="width: 28px; height: 28px; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.3)); display: flex; align-items: center; justify-content: center;">
-          <img src="${DEFAULT_XIAOMI_LOGO}" alt="Xiaomi Logo" style="width: 100%; height: 100%; border-radius: 9px; display: block;">
-        </div>
-      `;
+    marker.on('mouseout', function () {
+      this.closeTooltip();
+    });
 
-      customClickMarker = L.marker([lat, lng], {
-        icon: L.divIcon({
-          className: 'custom-xiaomi-click-icon',
-          html: xiaomiLogoHtml,
-          iconSize: [28, 28],
-          iconAnchor: [14, 14]
-        })
-      }).addTo(map);
+    marker.on('click', () => {
+      activePopupMarker = marker;
+      marker.closeTooltip();
+      marker.openPopup();
+      map.flyTo([lat, lng], 14);
 
-      const targetStores = filteredStores
-        .filter(store => {
-          const st = String(store["Status"]).toUpperCase();
-          return st.includes('EXISTING') || st.includes('PROGRESS') || st.includes('2027');
-        })
-        .map(store => {
-          const sLat = parseNum(store["Latitude"]);
-          const sLng = parseNum(store["Longitude"]);
-          if (isNaN(sLat) || isNaN(sLng)) return null;
+      const cardEl = document.getElementById(`store-card-${index}`);
+      if (cardEl) {
+        cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
-          const distance = getDistanceInKm(lat, lng, sLat, sLng);
-          return { ...store, lat: sLat, lng: sLng, distance };
-        })
-        .filter(Boolean)
-        .sort((a, b) => a.distance - b.distance);
-
-      targetStores.forEach((store, index) => {
-        const polyline = L.polyline([[lat, lng], [store.lat, store.lng]], {
-          color: '#334155',
-          weight: 1.5,
-          opacity: 0.5,
-          dashArray: '3, 5'
-        }).addTo(connectionLinesGroup);
-
-        const ratio = 0.82;
-
-        let labelLat = lat + (store.lat - lat) * ratio;
-        let labelLng = lng + (store.lng - lng) * ratio;
-
-        const distStr = formatDistance(store.distance);
-
-        L.marker([labelLat, labelLng], {
-          icon: L.divIcon({
-            className: 'distance-badge-wrapper',
-            html: `<div style="
-              background: #ffffff;
-              border: 1px solid #ea580c;
-              color: #c2410c;
-              font-weight: 800;
-              font-size: 9px;
-              padding: 1px 5px;
-              border-radius: 4px;
-              box-shadow: 0 1px 3px rgba(0,0,0,0.15);
-              white-space: nowrap;
-            ">${distStr}</div>`,
-            iconSize: [50, 16],
-            iconAnchor: [25, -4]
-          }),
-          interactive: false
-        }).addTo(connectionLinesGroup);
-      });
-
-      renderRightPanel(pointTitle, lat, lng, targetStores);
-    }
-
-    function renderRightPanel(title, lat, lng, targetStores) {
-      let panel = document.getElementById('right-info-panel');
-      if (!panel) {
-        panel = document.createElement('div');
-        panel.id = 'right-info-panel';
-        panel.className = 'right-info-panel';
-        document.querySelector('.map-container').appendChild(panel);
+        document.querySelectorAll('.store-card').forEach(c => c.classList.remove('highlight-card'));
+        cardEl.classList.add('highlight-card');
+        setTimeout(() => {
+          cardEl.classList.remove('highlight-card');
+        }, 2500);
       }
 
-      let locationsHtml = targetStores.length === 0 ? `<div class="no-store-city">Tidak ada store Existing/Progress/2027 ditemukan.</div>` : '';
-      
-      targetStores.forEach(store => {
-        const name = store["Store Name"] || store["Mall Name"] || store["Name"];
-        locationsHtml += `
-          <div class="radius-location-item">
-            <div class="loc-item-header">
-              <div class="loc-item-name">${name}</div>
-              <div class="loc-item-dist">${formatDistance(store.distance)}</div>
-            </div>
-            <div class="loc-item-sub">${store["Status"]} • ${store["City"] || '-'}</div>
-          </div>
-        `;
-      });
-
-      panel.innerHTML = `
-        <div class="radius-header">
-          <div class="radius-title-box"><span>📍</span> DISTANCE MATRIX</div>
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <div class="radius-count-badge">${targetStores.length}</div>
-            <button id="btn-toggle-collapse" class="btn-toggle-collapse">Hide ➔</button>
-          </div>
-        </div>
-        <div class="radius-content">
-          <div class="center-store-title">
-            Target: <strong>${title}</strong>
-            <div style="font-size:10px; color:#64748b; margin-top:2px;">Koordinat: ${lat.toFixed(4)}, ${lng.toFixed(4)}</div>
-          </div>
-          <div class="radius-actions">
-            <button id="btn-radius-clear" class="btn-radius-action">Clear Lines</button>
-            <button id="btn-radius-export" class="btn-radius-action">Export Data</button>
-          </div>
-          <div class="radius-locations-list">${locationsHtml}</div>
-        </div>
-        <div class="radius-footer-accordion"><span>✓ MAPPING ACTIVE</span></div>
-      `;
-
-      panel.style.display = 'flex';
-      panel.classList.remove('collapsed');
-
-      const btnCollapse = document.getElementById('btn-toggle-collapse');
-      btnCollapse.setAttribute('type', 'button');
-      btnCollapse.setAttribute('aria-expanded', 'true');
-      btnCollapse.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-
-        const isCollapsed = panel.classList.toggle('collapsed');
-        btnCollapse.textContent = isCollapsed ? 'Show' : 'Hide ➔';
-        btnCollapse.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
-        btnCollapse.setAttribute(
-          'aria-label',
-          isCollapsed ? 'Show distance matrix' : 'Hide distance matrix'
-        );
-      });
-
-      document.getElementById('btn-radius-clear').addEventListener('click', closeRightPanel);
-      document.getElementById('btn-radius-export').addEventListener('click', () => exportDistanceCSV(targetStores, title));
-    }
-
-    function exportDistanceCSV(rows, title) {
-      const headers = ['Store Name','Status','City','Province','Distance (km)','Partner'];
-      const lines = [headers, ...rows.map(s => [s['Store Name'] || s['Mall Name'] || s['Name'] || '', s.Status || '', s.City || '', s.Province || '', Number(s.distance || 0).toFixed(3), s.Partner || ''])];
-      const csv = lines.map(row => row.map(v => `"${String(v ?? '').replace(/"/g,'""')}"`).join(',')).join('\r\n');
-      const blob = new Blob(['\ufeff' + csv], {type:'text/csv;charset=utf-8;'});
-      const url = URL.createObjectURL(blob); const a = document.createElement('a');
-      a.href = url; a.download = `distance-matrix-${new Date().toISOString().slice(0,10)}.csv`;
-      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
-    }
-
-    function closeRightPanel() {
-      const panel = document.getElementById('right-info-panel');
-      if (panel) panel.style.display = 'none';
-      if (customClickMarker) {
-        map.removeLayer(customClickMarker);
-        customClickMarker = null;
+      if (selectedFilters.city.length > 0) {
+        drawDistanceLinesFromPoint(lat, lng, name);
       }
-      connectionLinesGroup.clearLayers();
+    });
+
+    marker.on('popupclose', () => {
+      if (activePopupMarker === marker) {
+        activePopupMarker = null;
+      }
+    });
+
+    markersLayer.addLayer(marker);
+  });
+}
+
+map.on('zoomend', () => {
+  const hasOpenPopup = markersLayer.getLayers().some(m => m.isPopupOpen());
+  if (hasOpenPopup && activePopupMarker) {
+    if (!activePopupMarker.isPopupOpen()) {
+      activePopupMarker.openPopup();
     }
+  } else {
+    renderMarkers();
+  }
+});
+
+map.on('click', function (e) {
+  map.closePopup();
+  activePopupMarker = null;
+
+  if (selectedFilters.city.length === 0) {
+    return;
+  }
+
+  const clickedLat = e.latlng.lat;
+  const clickedLng = e.latlng.lng;
+  drawDistanceLinesFromPoint(clickedLat, clickedLng, 'Store Propose');
+});
+
+function drawDistanceLinesFromPoint(lat, lng, pointTitle) {
+  if (customClickMarker) {
+    map.removeLayer(customClickMarker);
+  }
+  connectionLinesGroup.clearLayers();
+
+  const xiaomiLogoHtml = `
+    <div style="width: 28px; height: 28px; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.3)); display: flex; align-items: center; justify-content: center;">
+      <img src="${DEFAULT_XIAOMI_LOGO}" alt="Xiaomi Logo" style="width: 100%; height: 100%; border-radius: 9px; display: block;">
+    </div>
+  `;
+
+  customClickMarker = L.marker([lat, lng], {
+    icon: L.divIcon({
+      className: 'custom-xiaomi-click-icon',
+      html: xiaomiLogoHtml,
+      iconSize: [28, 28],
+      iconAnchor: [14, 14]
+    })
+  }).addTo(map);
+
+  const targetStores = filteredStores
+    .filter(store => {
+      const st = String(store["Status"]).toUpperCase();
+      return st.includes('EXISTING') || st.includes('PROGRESS') || st.includes('2027');
+    })
+    .map(store => {
+      const sLat = parseNum(store["Latitude"]);
+      const sLng = parseNum(store["Longitude"]);
+      if (isNaN(sLat) || isNaN(sLng)) return null;
+
+      const distance = getDistanceInKm(lat, lng, sLat, sLng);
+      return { ...store, lat: sLat, lng: sLng, distance };
+    })
+    .filter(Boolean)
+    .sort((a, b) => a.distance - b.distance);
+
+  targetStores.forEach((store) => {
+    L.polyline([[lat, lng], [store.lat, store.lng]], {
+      color: '#334155',
+      weight: 1.5,
+      opacity: 0.5,
+      dashArray: '3, 5'
+    }).addTo(connectionLinesGroup);
+
+    const ratio = 0.82;
+    const labelLat = lat + (store.lat - lat) * ratio;
+    const labelLng = lng + (store.lng - lng) * ratio;
+    const distStr = formatDistance(store.distance);
+
+    L.marker([labelLat, labelLng], {
+      icon: L.divIcon({
+        className: 'distance-badge-wrapper',
+        html: `<div style="
+          background: #ffffff;
+          border: 1px solid #ea580c;
+          color: #c2410c;
+          font-weight: 800;
+          font-size: 9px;
+          padding: 1px 5px;
+          border-radius: 4px;
+          box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+          white-space: nowrap;
+        ">${distStr}</div>`,
+        iconSize: [50, 16],
+        iconAnchor: [25, -4]
+      }),
+      interactive: false
+    }).addTo(connectionLinesGroup);
+  });
+
+  renderRightPanel(pointTitle, lat, lng, targetStores);
+}
+
+function renderRightPanel(title, lat, lng, targetStores) {
+  let panel = document.getElementById('right-info-panel');
+  if (!panel) {
+    panel = document.createElement('div');
+    panel.id = 'right-info-panel';
+    panel.className = 'right-info-panel';
+    document.querySelector('.map-container').appendChild(panel);
+  }
+
+  let locationsHtml = targetStores.length === 0 ? `<div class="no-store-city">Tidak ada store Existing/Progress/2027 ditemukan.</div>` : '';
+
+  targetStores.forEach(store => {
+    const name = store["Store Name"] || store["Mall Name"] || store["Name"];
+    locationsHtml += `
+      <div class="radius-location-item">
+        <div class="loc-item-header">
+          <div class="loc-item-name">${name}</div>
+          <div class="loc-item-dist">${formatDistance(store.distance)}</div>
+        </div>
+        <div class="loc-item-sub">${store["Status"]} • ${store["City"] || '-'}</div>
+      </div>
+    `;
+  });
+
+  panel.innerHTML = `
+    <div class="radius-header">
+      <div class="radius-title-box"><span>📍</span> DISTANCE MATRIX</div>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <div class="radius-count-badge">${targetStores.length}</div>
+        <button id="btn-toggle-collapse" class="btn-toggle-collapse">Hide ➔</button>
+      </div>
+    </div>
+    <div class="radius-content">
+      <div class="center-store-title">
+        Target: <strong>${title}</strong>
+        <div style="font-size:10px; color:#64748b; margin-top:2px;">Koordinat: ${lat.toFixed(4)}, ${lng.toFixed(4)}</div>
+      </div>
+      <div class="radius-actions">
+        <button id="btn-radius-clear" class="btn-radius-action">Clear Lines</button>
+        <button id="btn-radius-export" class="btn-radius-action">Export Data</button>
+      </div>
+      <div class="radius-locations-list">${locationsHtml}</div>
+    </div>
+    <div class="radius-footer-accordion"><span>✓ MAPPING ACTIVE</span></div>
+  `;
+
+  panel.style.display = 'flex';
+  panel.classList.remove('collapsed');
+
+  const btnCollapse = document.getElementById('btn-toggle-collapse');
+  btnCollapse.setAttribute('type', 'button');
+  btnCollapse.setAttribute('aria-expanded', 'true');
+  btnCollapse.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    const isCollapsed = panel.classList.toggle('collapsed');
+    btnCollapse.textContent = isCollapsed ? 'Show' : 'Hide ➔';
+    btnCollapse.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+    btnCollapse.setAttribute(
+      'aria-label',
+      isCollapsed ? 'Show distance matrix' : 'Hide distance matrix'
+    );
+  });
+
+  document.getElementById('btn-radius-clear').addEventListener('click', closeRightPanel);
+  document.getElementById('btn-radius-export').addEventListener('click', () => exportDistanceCSV(targetStores, title));
+}
+
+function exportDistanceCSV(rows, title) {
+  const headers = ['Store Name', 'Status', 'City', 'Province', 'Distance (km)', 'Partner'];
+  const lines = [headers, ...rows.map(s => [s['Store Name'] || s['Mall Name'] || s['Name'] || '', s.Status || '', s.City || '', s.Province || '', Number(s.distance || 0).toFixed(3), s.Partner || ''])];
+  const csv = lines.map(row => row.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+  const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `distance-matrix-${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function closeRightPanel() {
+  const panel = document.getElementById('right-info-panel');
+  if (panel) panel.style.display = 'none';
+  if (customClickMarker) {
+    map.removeLayer(customClickMarker);
+    customClickMarker = null;
+  }
+  connectionLinesGroup.clearLayers();
+}

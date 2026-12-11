@@ -164,12 +164,30 @@
           <button id="map-fullscreen" class="map-icon-button" type="button" title="Fullscreen">⛶</button>
         </div>
       </div>
+
+      <!-- CITY DEMOGRAPHICS & BOUNDARY CARD -->
+      <div id="city-demo-panel" class="city-demo-panel" hidden>
+        <div class="city-demo-top">
+          <div>
+            <div class="city-demo-eyebrow">CITY DEMOGRAPHICS & BOUNDARY</div>
+            <h4 id="demo-city-title">-</h4>
+            <span id="demo-city-prov">-</span>
+          </div>
+          <button type="button" id="btn-hide-city-demo" title="Hide">✕</button>
+        </div>
+        <div class="city-demo-grid">
+          <div class="city-demo-box"><small>Population</small><strong id="demo-pop">-</strong></div>
+          <div class="city-demo-box"><small>GDP / Year</small><strong id="demo-gdp-y">-</strong></div>
+          <div class="city-demo-box"><small>GDP / Month</small><strong id="demo-gdp-m">-</strong></div>
+          <div class="city-demo-box"><small>Stores</small><strong id="demo-stores">0</strong></div>
+        </div>
+      </div>
+
       <div class="map-legend"><span class="legend-title">STORE STATUS</span><span><i class="legend-dot existing"></i>Existing</span><span><i class="legend-dot progress"></i>Progress</span><span><i class="legend-dot planned"></i>2027</span><span><i class="legend-dot suspended"></i>Suspended</span><span><i class="legend-dot nostore"></i>No Store</span></div>
     </main>
 
   </div>
 
-  
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="script.js"></script>
 </body>
