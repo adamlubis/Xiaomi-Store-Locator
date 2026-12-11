@@ -1,0 +1,4114 @@
+[
+  {
+    "Region":"Jakarta - Banten",
+    "Province":"DKI Jakarta",
+    "City":"Kota Jakarta Pusat",
+    "Population":1057270,
+    "GDP\/Year":883715000,
+    "GDP\/Month":73642917
+  },
+  {
+    "Region":"Jakarta - Banten",
+    "Province":"DKI Jakarta",
+    "City":"Kota Jakarta Selatan",
+    "Population":2331411,
+    "GDP\/Year":381187000,
+    "GDP\/Month":31765583
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kota Surabaya",
+    "Population":3018022,
+    "GDP\/Year":264372000,
+    "GDP\/Month":22031000
+  },
+  {
+    "Region":"Jakarta - Banten",
+    "Province":"DKI Jakarta",
+    "City":"Kota Jakarta Utara",
+    "Population":1832032,
+    "GDP\/Year":369121000,
+    "GDP\/Month":30760083
+  },
+  {
+    "Region":"Jakarta - Banten",
+    "Province":"DKI Jakarta",
+    "City":"Kota Jakarta Barat",
+    "Population":2556752,
+    "GDP\/Year":253217000,
+    "GDP\/Month":21101417
+  },
+  {
+    "Region":"Jakarta - Banten",
+    "Province":"DKI Jakarta",
+    "City":"Kota Jakarta Timur",
+    "Population":3230417,
+    "GDP\/Year":204344000,
+    "GDP\/Month":17028667
+  },
+  {
+    "Region":"Jakarta - Banten",
+    "Province":"Jawa Barat",
+    "City":"Kabupaten Bekasi",
+    "Population":3387601,
+    "GDP\/Year":128693000,
+    "GDP\/Month":10724417
+  },
+  {
+    "Region":"West Java",
+    "Province":"Jawa Barat",
+    "City":"Kota Bandung",
+    "Population":2591763,
+    "GDP\/Year":147081000,
+    "GDP\/Month":12256750
+  },
+  {
+    "Region":"West Java",
+    "Province":"Jawa Barat",
+    "City":"Kabupaten Karawang",
+    "Population":2612065,
+    "GDP\/Year":121298000,
+    "GDP\/Month":10108167
+  },
+  {
+    "Region":"Jakarta - Banten",
+    "Province":"Jawa Barat",
+    "City":"Kabupaten Bogor",
+    "Population":5809790,
+    "GDP\/Year":54857000,
+    "GDP\/Month":4571417
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kota Medan",
+    "Population":2546452,
+    "GDP\/Year":132571000,
+    "GDP\/Month":11047583
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kabupaten Sidoarjo",
+    "Population":2027874,
+    "GDP\/Year":136721000,
+    "GDP\/Month":11393417
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Timur",
+    "City":"Kabupaten Kutai Kartanegara",
+    "Population":806964,
+    "GDP\/Year":259191000,
+    "GDP\/Month":21599250
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kota Semarang",
+    "Population":1702379,
+    "GDP\/Year":156570000,
+    "GDP\/Month":13047500
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Selatan",
+    "City":"Kota Makassar",
+    "Population":1482354,
+    "GDP\/Year":165954000,
+    "GDP\/Month":13829500
+  },
+  {
+    "Region":"Jakarta - Banten",
+    "Province":"Banten",
+    "City":"Kota Tangerang",
+    "Population":1957349,
+    "GDP\/Year":114458000,
+    "GDP\/Month":9538167
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Kepulauan Riau",
+    "City":"Kota Batam",
+    "Population":1342038,
+    "GDP\/Year":182507000,
+    "GDP\/Month":15208917
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kabupaten Cilacap",
+    "Population":2059748,
+    "GDP\/Year":67077000,
+    "GDP\/Month":5589750
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kabupaten Pasuruan",
+    "Population":1665922,
+    "GDP\/Year":121689000,
+    "GDP\/Month":10140750
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Selatan",
+    "City":"Kota Palembang",
+    "Population":1801367,
+    "GDP\/Year":121154000,
+    "GDP\/Month":10096167
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kabupaten Gresik",
+    "Population":1327497,
+    "GDP\/Year":138271000,
+    "GDP\/Month":11522583
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Timur",
+    "City":"Kabupaten Kutai Timur",
+    "Population":448850,
+    "GDP\/Year":344492000,
+    "GDP\/Month":28707667
+  },
+  {
+    "Region":"Jakarta - Banten",
+    "Province":"Banten",
+    "City":"Kabupaten Tangerang",
+    "Population":3459706,
+    "GDP\/Year":54729000,
+    "GDP\/Month":4560750
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Riau",
+    "City":"Kabupaten Bengkalis",
+    "Population":681884,
+    "GDP\/Year":296914000,
+    "GDP\/Month":24742833
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kota Kediri",
+    "Population":301424,
+    "GDP\/Year":565841000,
+    "GDP\/Month":47153417
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Timur",
+    "City":"Kota Balikpapan",
+    "Population":757418,
+    "GDP\/Year":214111000,
+    "GDP\/Month":17842583
+  },
+  {
+    "Region":"West Java",
+    "Province":"Jawa Barat",
+    "City":"Kabupaten Bandung",
+    "Population":3839721,
+    "GDP\/Year":44126000,
+    "GDP\/Month":3677167
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kabupaten Kudus",
+    "Population":877821,
+    "GDP\/Year":145600000,
+    "GDP\/Month":12133333
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Tengah",
+    "City":"Kabupaten Mimika",
+    "Population":318679,
+    "GDP\/Year":446333000,
+    "GDP\/Month":37194417
+  },
+  {
+    "Region":"Jakarta - Banten",
+    "Province":"Banten",
+    "City":"Kota Cilegon",
+    "Population":480378,
+    "GDP\/Year":302862000,
+    "GDP\/Month":25238500
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kabupaten Deli Serdang",
+    "Population":2080408,
+    "GDP\/Year":73934000,
+    "GDP\/Month":6161167
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Riau",
+    "City":"Kota Pekanbaru",
+    "Population":1167599,
+    "GDP\/Year":166856000,
+    "GDP\/Month":13904667
+  },
+  {
+    "Region":"Jakarta - Banten",
+    "Province":"Jawa Barat",
+    "City":"Kota Bekasi",
+    "Population":2572209,
+    "GDP\/Year":48922000,
+    "GDP\/Month":4076833
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kabupaten Malang",
+    "Population":2734623,
+    "GDP\/Year":50593000,
+    "GDP\/Month":4216083
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kabupaten Bojonegoro",
+    "Population":1366227,
+    "GDP\/Year":76808000,
+    "GDP\/Month":6400667
+  },
+  {
+    "Region":"West Java",
+    "Province":"Jawa Barat",
+    "City":"Kabupaten Indramayu",
+    "Population":1980080,
+    "GDP\/Year":55166000,
+    "GDP\/Month":4597167
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Riau",
+    "City":"Kabupaten Siak",
+    "Population":495760,
+    "GDP\/Year":250381000,
+    "GDP\/Month":20865083
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kabupaten Mojokerto",
+    "Population":1156144,
+    "GDP\/Year":98011000,
+    "GDP\/Month":8167583
+  },
+  {
+    "Region":"Jakarta - Banten",
+    "Province":"Banten",
+    "City":"Kota Tangerang Selatan",
+    "Population":1463607,
+    "GDP\/Year":80182000,
+    "GDP\/Month":6681833
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Riau",
+    "City":"Kabupaten Kampar",
+    "Population":898973,
+    "GDP\/Year":130105000,
+    "GDP\/Month":10842083
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kabupaten Banyuwangi",
+    "Population":1791789,
+    "GDP\/Year":62086000,
+    "GDP\/Month":5173833
+  },
+  {
+    "Region":"Jakarta - Banten",
+    "Province":"Banten",
+    "City":"Kabupaten Serang",
+    "Population":1791795,
+    "GDP\/Year":60007000,
+    "GDP\/Month":5000583
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kabupaten Jember",
+    "Population":2615874,
+    "GDP\/Year":39464000,
+    "GDP\/Month":3288667
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Riau",
+    "City":"Kabupaten Rokan Hilir",
+    "Population":688073,
+    "GDP\/Year":152221000,
+    "GDP\/Month":12685083
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kota Malang",
+    "Population":889359,
+    "GDP\/Year":114722000,
+    "GDP\/Month":9560167
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Timur",
+    "City":"Kota Bontang",
+    "Population":191811,
+    "GDP\/Year":363369000,
+    "GDP\/Month":30280750
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Lampung",
+    "City":"Kabupaten Lampung Tengah",
+    "Population":1394395,
+    "GDP\/Year":63664000,
+    "GDP\/Month":5305333
+  },
+  {
+    "Region":"Jakarta - Banten",
+    "Province":"Jawa Barat",
+    "City":"Kota Depok",
+    "Population":2010912,
+    "GDP\/Year":43515000,
+    "GDP\/Month":3626250
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Selatan",
+    "City":"Kabupaten Musi Banyuasin",
+    "Population":736897,
+    "GDP\/Year":142138000,
+    "GDP\/Month":11844833
+  },
+  {
+    "Region":"West Java",
+    "Province":"Jawa Barat",
+    "City":"Kabupaten Purwakarta",
+    "Population":1063932,
+    "GDP\/Year":84024000,
+    "GDP\/Month":7002000
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Riau",
+    "City":"Kabupaten Indragiri Hilir",
+    "Population":713294,
+    "GDP\/Year":138693000,
+    "GDP\/Month":11557750
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Timur",
+    "City":"Kota Samarinda",
+    "Population":881225,
+    "GDP\/Year":114692000,
+    "GDP\/Month":9557667
+  },
+  {
+    "Region":"West Java",
+    "Province":"Jawa Barat",
+    "City":"Kabupaten Sukabumi",
+    "Population":2868943,
+    "GDP\/Year":31167000,
+    "GDP\/Month":2597250
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kabupaten Tuban",
+    "Population":1266396,
+    "GDP\/Year":71099000,
+    "GDP\/Month":5924917
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Barat",
+    "City":"Kota Padang",
+    "Population":946982,
+    "GDP\/Year":88225000,
+    "GDP\/Month":7352083
+  },
+  {
+    "Region":"West Java",
+    "Province":"Jawa Barat",
+    "City":"Kabupaten Garut",
+    "Population":2851877,
+    "GDP\/Year":29012000,
+    "GDP\/Month":2417667
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kabupaten Banyumas",
+    "Population":1868446,
+    "GDP\/Year":40151000,
+    "GDP\/Month":3345917
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Selatan",
+    "City":"Kabupaten Muara Enim",
+    "Population":653731,
+    "GDP\/Year":182108000,
+    "GDP\/Month":15175667
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Lampung",
+    "City":"Kota Bandar Lampung",
+    "Population":1077664,
+    "GDP\/Year":65759000,
+    "GDP\/Month":5479917
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Timur",
+    "City":"Kabupaten Paser",
+    "Population":309667,
+    "GDP\/Year":193140000,
+    "GDP\/Month":16095000
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Bali",
+    "City":"Kabupaten Badung",
+    "Population":537739,
+    "GDP\/Year":132088000,
+    "GDP\/Month":11007333
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Riau",
+    "City":"Kabupaten Pelalawan",
+    "Population":446439,
+    "GDP\/Year":187221000,
+    "GDP\/Month":15601750
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Bali",
+    "City":"Kota Denpasar",
+    "Population":673270,
+    "GDP\/Year":86425000,
+    "GDP\/Month":7202083
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kabupaten Semarang",
+    "Population":1088729,
+    "GDP\/Year":60182000,
+    "GDP\/Month":5015167
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kota Surakarta",
+    "Population":589242,
+    "GDP\/Year":122530000,
+    "GDP\/Month":10210833
+  },
+  {
+    "Region":"Central Java",
+    "Province":"DI Yogyakarta",
+    "City":"Kabupaten Sleman",
+    "Population":1125571,
+    "GDP\/Year":54501000,
+    "GDP\/Month":4541750
+  },
+  {
+    "Region":"West Java",
+    "Province":"Jawa Barat",
+    "City":"Kabupaten Cirebon",
+    "Population":2489046,
+    "GDP\/Year":28140000,
+    "GDP\/Month":2345000
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kabupaten Brebes",
+    "Population":2066426,
+    "GDP\/Year":30039000,
+    "GDP\/Month":2503250
+  },
+  {
+    "Region":"Jakarta - Banten",
+    "Province":"Jawa Barat",
+    "City":"Kota Bogor",
+    "Population":1144108,
+    "GDP\/Year":56616000,
+    "GDP\/Month":4718000
+  },
+  {
+    "Region":"West Java",
+    "Province":"Jawa Barat",
+    "City":"Kabupaten Cianjur",
+    "Population":2638825,
+    "GDP\/Year":24914000,
+    "GDP\/Month":2076167
+  },
+  {
+    "Region":"West Java",
+    "Province":"Jawa Barat",
+    "City":"Kabupaten Bandung Barat",
+    "Population":1911661,
+    "GDP\/Year":32500000,
+    "GDP\/Month":2708333
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Riau",
+    "City":"Kabupaten Indragiri Hulu",
+    "Population":487039,
+    "GDP\/Year":129125000,
+    "GDP\/Month":10760417
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Jambi",
+    "City":"Kabupaten Tanjung Jabung Barat",
+    "Population":336978,
+    "GDP\/Year":166332000,
+    "GDP\/Month":13861000
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Lampung",
+    "City":"Kabupaten Lampung Timur",
+    "Population":1122605,
+    "GDP\/Year":49274000,
+    "GDP\/Month":4106167
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kabupaten Kendal",
+    "Population":1094214,
+    "GDP\/Year":55256000,
+    "GDP\/Month":4604667
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kabupaten Pati",
+    "Population":1385904,
+    "GDP\/Year":43051000,
+    "GDP\/Month":3587583
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Lampung",
+    "City":"Kabupaten Lampung Selatan",
+    "Population":1124683,
+    "GDP\/Year":53891000,
+    "GDP\/Month":4490917
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kabupaten Langkat",
+    "Population":1120709,
+    "GDP\/Year":57859000,
+    "GDP\/Month":4821583
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Timur",
+    "City":"Kabupaten Berau",
+    "Population":299005,
+    "GDP\/Year":194080000,
+    "GDP\/Month":16173333
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kabupaten Kediri",
+    "Population":1691976,
+    "GDP\/Year":32339000,
+    "GDP\/Month":2694917
+  },
+  {
+    "Region":"West Java",
+    "Province":"Jawa Barat",
+    "City":"Kabupaten Subang",
+    "Population":1677628,
+    "GDP\/Year":33037000,
+    "GDP\/Month":2753083
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Nusa Tenggara Barat",
+    "City":"Kabupaten Sumbawa Barat",
+    "Population":156059,
+    "GDP\/Year":235091000,
+    "GDP\/Month":19590917
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kabupaten Jombang",
+    "Population":1378005,
+    "GDP\/Year":39553000,
+    "GDP\/Month":3296083
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kabupaten Klaten",
+    "Population":1302648,
+    "GDP\/Year":42736000,
+    "GDP\/Month":3561333
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kabupaten Lamongan",
+    "Population":1367503,
+    "GDP\/Year":37788000,
+    "GDP\/Month":3149000
+  },
+  {
+    "Region":"Central Java",
+    "Province":"DI Yogyakarta",
+    "City":"Kota Yogyakarta",
+    "Population":415605,
+    "GDP\/Year":131433000,
+    "GDP\/Month":10952750
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kabupaten Simalungun",
+    "Population":1004303,
+    "GDP\/Year":56003000,
+    "GDP\/Month":4666917
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kabupaten Tulungagung",
+    "Population":1139224,
+    "GDP\/Year":46009000,
+    "GDP\/Month":3834083
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Barat",
+    "City":"Kabupaten Teluk Bintuni",
+    "Population":84205,
+    "GDP\/Year":574984000,
+    "GDP\/Month":47915333
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kabupaten Sukoharjo",
+    "Population":916472,
+    "GDP\/Year":53085000,
+    "GDP\/Month":4423750
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kabupaten Sragen",
+    "Population":1023538,
+    "GDP\/Year":52185000,
+    "GDP\/Month":4348750
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kabupaten Karanganyar",
+    "Population":953696,
+    "GDP\/Year":53364000,
+    "GDP\/Month":4447000
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kabupaten Sumenep",
+    "Population":1143002,
+    "GDP\/Year":39215000,
+    "GDP\/Month":3267917
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kabupaten Asahan",
+    "Population":799451,
+    "GDP\/Year":70611000,
+    "GDP\/Month":5884250
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kabupaten Blitar",
+    "Population":1261699,
+    "GDP\/Year":37811000,
+    "GDP\/Month":3150917
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Riau",
+    "City":"Kabupaten Rokan Hulu",
+    "Population":586994,
+    "GDP\/Year":95447000,
+    "GDP\/Month":7953917
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Barat",
+    "City":"Kota Pontianak",
+    "Population":687031,
+    "GDP\/Year":75420000,
+    "GDP\/Month":6285000
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Riau",
+    "City":"Kota Dumai",
+    "Population":355256,
+    "GDP\/Year":158148000,
+    "GDP\/Month":13179000
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kabupaten Tegal",
+    "Population":1745278,
+    "GDP\/Year":28494000,
+    "GDP\/Month":2374500
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Utara",
+    "City":"Kota Manado",
+    "Population":459409,
+    "GDP\/Year":115143000,
+    "GDP\/Month":9595250
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kabupaten Batu Bara",
+    "Population":474832,
+    "GDP\/Year":108189000,
+    "GDP\/Month":9015750
+  },
+  {
+    "Region":"West Java",
+    "Province":"Jawa Barat",
+    "City":"Kabupaten Tasikmalaya",
+    "Population":1996059,
+    "GDP\/Year":25916000,
+    "GDP\/Month":2159667
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Riau",
+    "City":"Kabupaten Kuantan Singingi",
+    "Population":365989,
+    "GDP\/Year":148878000,
+    "GDP\/Month":12406500
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kabupaten Probolinggo",
+    "Population":1200931,
+    "GDP\/Year":38537000,
+    "GDP\/Month":3211417
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kabupaten LabuhanBatu",
+    "Population":513010,
+    "GDP\/Year":97593000,
+    "GDP\/Month":8132750
+  },
+  {
+    "Region":"West Java",
+    "Province":"Jawa Barat",
+    "City":"Kabupaten Sumedang",
+    "Population":1226660,
+    "GDP\/Year":39699000,
+    "GDP\/Month":3308250
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Bali",
+    "City":"Kabupaten Buleleng",
+    "Population":828156,
+    "GDP\/Year":50796000,
+    "GDP\/Month":4233000
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kabupaten Magelang",
+    "Population":1345662,
+    "GDP\/Year":32604000,
+    "GDP\/Month":2717000
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kabupaten Lumajang",
+    "Population":1116231,
+    "GDP\/Year":37579000,
+    "GDP\/Month":3131583
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua",
+    "City":"Kota Jayapura",
+    "Population":404799,
+    "GDP\/Year":94667000,
+    "GDP\/Month":7888917
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kabupaten Boyolali",
+    "Population":1114070,
+    "GDP\/Year":41691000,
+    "GDP\/Month":3474250
+  },
+  {
+    "Region":"West Java",
+    "Province":"Jawa Barat",
+    "City":"Kabupaten Ciamis",
+    "Population":1297783,
+    "GDP\/Year":34336000,
+    "GDP\/Month":2861333
+  },
+  {
+    "Region":"Jakarta - Banten",
+    "Province":"Banten",
+    "City":"Kota Serang",
+    "Population":759929,
+    "GDP\/Year":58498000,
+    "GDP\/Month":4874833
+  },
+  {
+    "Region":"West Java",
+    "Province":"Jawa Barat",
+    "City":"Kota Cimahi",
+    "Population":581994,
+    "GDP\/Year":72528000,
+    "GDP\/Month":6044000
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Selatan",
+    "City":"Kota Banjarmasin",
+    "Population":681693,
+    "GDP\/Year":68285000,
+    "GDP\/Month":5690417
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Timur",
+    "City":"Kabupaten Kutai Barat",
+    "Population":186581,
+    "GDP\/Year":222075000,
+    "GDP\/Month":18506250
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kabupaten Jepara",
+    "Population":1283687,
+    "GDP\/Year":32902000,
+    "GDP\/Month":2741833
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kabupaten Wonogiri",
+    "Population":1057495,
+    "GDP\/Year":37720000,
+    "GDP\/Month":3143333
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Utara",
+    "City":"Kota Tarakan",
+    "Population":255310,
+    "GDP\/Year":221387000,
+    "GDP\/Month":18448917
+  },
+  {
+    "Region":"Jakarta - Banten",
+    "Province":"Banten",
+    "City":"Kabupaten Lebak",
+    "Population":1531564,
+    "GDP\/Year":25967000,
+    "GDP\/Month":2163917
+  },
+  {
+    "Region":"West Java",
+    "Province":"Jawa Barat",
+    "City":"Kabupaten Majalengka",
+    "Population":1369569,
+    "GDP\/Year":34234000,
+    "GDP\/Month":2852833
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Selatan",
+    "City":"Kabupaten Bone",
+    "Population":827372,
+    "GDP\/Year":60251000,
+    "GDP\/Month":5020917
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Selatan",
+    "City":"Kabupaten Ogan Komering Ilir",
+    "Population":801059,
+    "GDP\/Year":57799000,
+    "GDP\/Month":4816583
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Selatan",
+    "City":"Kabupaten Banyuasin",
+    "Population":888324,
+    "GDP\/Year":44734000,
+    "GDP\/Month":3727833
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kabupaten Bangkalan",
+    "Population":1042031,
+    "GDP\/Year":26066000,
+    "GDP\/Month":2172167
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Jambi",
+    "City":"Kota Jambi",
+    "Population":649656,
+    "GDP\/Year":68297000,
+    "GDP\/Month":5691417
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kabupaten Kebumen",
+    "Population":1446833,
+    "GDP\/Year":27288000,
+    "GDP\/Month":2274000
+  },
+  {
+    "Region":"Jakarta - Banten",
+    "Province":"Banten",
+    "City":"Kabupaten Pandeglang",
+    "Population":1437046,
+    "GDP\/Year":27078000,
+    "GDP\/Month":2256500
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kabupaten Grobogan",
+    "Population":1520974,
+    "GDP\/Year":24898000,
+    "GDP\/Month":2074833
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kabupaten Serdang Bedagai",
+    "Population":696845,
+    "GDP\/Year":60743000,
+    "GDP\/Month":5061917
+  },
+  {
+    "Region":"Central Java",
+    "Province":"DI Yogyakarta",
+    "City":"Kabupaten Bantul",
+    "Population":980269,
+    "GDP\/Year":35843000,
+    "GDP\/Month":2986917
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Jambi",
+    "City":"Kabupaten Tanjung Jabung Timur",
+    "Population":244905,
+    "GDP\/Year":114222000,
+    "GDP\/Month":9518500
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Bali",
+    "City":"Kabupaten Gianyar",
+    "Population":504845,
+    "GDP\/Year":62693000,
+    "GDP\/Month":5224417
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kabupaten LabuhanBatu Selatan",
+    "Population":332459,
+    "GDP\/Year":124517000,
+    "GDP\/Month":10376417
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Tengah",
+    "City":"Kabupaten Banggai",
+    "Population":377804,
+    "GDP\/Year":107883000,
+    "GDP\/Month":8990250
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kabupaten Blora",
+    "Population":927961,
+    "GDP\/Year":36599000,
+    "GDP\/Month":3049917
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kabupaten Demak",
+    "Population":1254204,
+    "GDP\/Year":28300000,
+    "GDP\/Month":2358333
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kabupaten Nganjuk",
+    "Population":1152575,
+    "GDP\/Year":32047000,
+    "GDP\/Month":2670583
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kabupaten Pemalang",
+    "Population":1601007,
+    "GDP\/Year":22631000,
+    "GDP\/Month":1885917
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Barat",
+    "City":"Kabupaten Kubu Raya",
+    "Population":646091,
+    "GDP\/Year":64206000,
+    "GDP\/Month":5350500
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Selatan",
+    "City":"Kabupaten Kotabaru",
+    "Population":332787,
+    "GDP\/Year":108024000,
+    "GDP\/Month":9002000
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Aceh",
+    "City":"Kabupaten Aceh Utara",
+    "Population":641007,
+    "GDP\/Year":47602000,
+    "GDP\/Month":3966833
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Tenggara",
+    "City":"Kabupaten Kolaka",
+    "Population":257733,
+    "GDP\/Year":153413000,
+    "GDP\/Month":12784417
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Tengah",
+    "City":"Kabupaten Kotawaringin Timur",
+    "Population":454515,
+    "GDP\/Year":84767000,
+    "GDP\/Month":7063917
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Selatan",
+    "City":"Kabupaten Luwu Timur",
+    "Population":323422,
+    "GDP\/Year":97182000,
+    "GDP\/Month":8098500
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kabupaten LabuhanBatu Utara",
+    "Population":399306,
+    "GDP\/Year":89497000,
+    "GDP\/Month":7458083
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kabupaten Purbalingga",
+    "Population":1057750,
+    "GDP\/Year":32147000,
+    "GDP\/Month":2678917
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Barat",
+    "City":"Kabupaten Ketapang",
+    "Population":583541,
+    "GDP\/Year":65207000,
+    "GDP\/Month":5433917
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Kepulauan Riau",
+    "City":"Kabupaten Natuna",
+    "Population":84325,
+    "GDP\/Year":264903000,
+    "GDP\/Month":22075250
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Selatan",
+    "City":"Kabupaten Pangkajene Dan Kepulauan",
+    "Population":361791,
+    "GDP\/Year":96355000,
+    "GDP\/Month":8029583
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Lampung",
+    "City":"Kabupaten Lampung Utara",
+    "Population":675626,
+    "GDP\/Year":48212000,
+    "GDP\/Month":4017667
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Tenggara",
+    "City":"Kota Kendari",
+    "Population":366454,
+    "GDP\/Year":80970000,
+    "GDP\/Month":6747500
+  },
+  {
+    "Region":"West Java",
+    "Province":"Jawa Barat",
+    "City":"Kota Cirebon",
+    "Population":356629,
+    "GDP\/Year":88560000,
+    "GDP\/Month":7380000
+  },
+  {
+    "Region":"West Java",
+    "Province":"Jawa Barat",
+    "City":"Kabupaten Kuningan",
+    "Population":1239999,
+    "GDP\/Year":29273000,
+    "GDP\/Month":2439417
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Jambi",
+    "City":"Kabupaten Muaro Jambi",
+    "Population":457238,
+    "GDP\/Year":95332000,
+    "GDP\/Month":7944333
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kabupaten Pekalongan",
+    "Population":1034241,
+    "GDP\/Year":29660000,
+    "GDP\/Month":2471667
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Tengah",
+    "City":"Kota Palu",
+    "Population":395291,
+    "GDP\/Year":83868000,
+    "GDP\/Month":6989000
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Selatan",
+    "City":"Kabupaten Tanah Bumbu",
+    "Population":357221,
+    "GDP\/Year":104302000,
+    "GDP\/Month":8691833
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Nusa Tenggara Timur",
+    "City":"Kota Kupang",
+    "Population":404120,
+    "GDP\/Year":64813000,
+    "GDP\/Month":5401083
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Aceh",
+    "City":"Kota Banda Aceh",
+    "Population":265310,
+    "GDP\/Year":98201000,
+    "GDP\/Month":8183417
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Lampung",
+    "City":"Kabupaten Tulang Bawang",
+    "Population":440040,
+    "GDP\/Year":67725000,
+    "GDP\/Month":5643750
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Bali",
+    "City":"Kabupaten Tabanan",
+    "Population":478393,
+    "GDP\/Year":59123000,
+    "GDP\/Month":4926917
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Selatan",
+    "City":"Kabupaten Tabalong",
+    "Population":267787,
+    "GDP\/Year":122313000,
+    "GDP\/Month":10192750
+  },
+  {
+    "Region":"West Java",
+    "Province":"Jawa Barat",
+    "City":"Kota Tasikmalaya",
+    "Population":770839,
+    "GDP\/Year":39445000,
+    "GDP\/Month":3287083
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Kepulauan Riau",
+    "City":"Kota Tanjung Pinang",
+    "Population":239216,
+    "GDP\/Year":105384000,
+    "GDP\/Month":8782000
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Kepulauan Riau",
+    "City":"Kabupaten Kepulauan Anambas",
+    "Population":50922,
+    "GDP\/Year":362072000,
+    "GDP\/Month":30172667
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kabupaten Temanggung",
+    "Population":822880,
+    "GDP\/Year":35494000,
+    "GDP\/Month":2957833
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Bengkulu",
+    "City":"Kota Bengkulu",
+    "Population":400533,
+    "GDP\/Year":83430000,
+    "GDP\/Month":6952500
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Utara",
+    "City":"Kabupaten Nunukan",
+    "Population":227460,
+    "GDP\/Year":192206000,
+    "GDP\/Month":16017167
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kabupaten Batang",
+    "Population":855878,
+    "GDP\/Year":36256000,
+    "GDP\/Month":3021333
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kabupaten Banjarnegara",
+    "Population":1071977,
+    "GDP\/Year":27640000,
+    "GDP\/Month":2303333
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Kepulauan Riau",
+    "City":"Kabupaten Bintan",
+    "Population":180404,
+    "GDP\/Year":180544000,
+    "GDP\/Month":15045333
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kabupaten Sampang",
+    "Population":1033926,
+    "GDP\/Year":24484000,
+    "GDP\/Month":2040333
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Barat",
+    "City":"Kabupaten Agam",
+    "Population":533254,
+    "GDP\/Year":50019000,
+    "GDP\/Month":4168250
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Nusa Tenggara Barat",
+    "City":"Kabupaten Lombok Timur",
+    "Population":1457591,
+    "GDP\/Year":18588000,
+    "GDP\/Month":1549000
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kabupaten Karo",
+    "Population":422495,
+    "GDP\/Year":67690000,
+    "GDP\/Month":5640833
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kabupaten Ponorogo",
+    "Population":979008,
+    "GDP\/Year":28088000,
+    "GDP\/Month":2340667
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Selatan",
+    "City":"Kabupaten Maros",
+    "Population":414406,
+    "GDP\/Year":69208000,
+    "GDP\/Month":5767333
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kabupaten Wonosobo",
+    "Population":945955,
+    "GDP\/Year":27190000,
+    "GDP\/Month":2265833
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Barat",
+    "City":"Kabupaten Sambas",
+    "Population":651246,
+    "GDP\/Year":43610000,
+    "GDP\/Month":3634167
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kabupaten Ngawi",
+    "Population":907002,
+    "GDP\/Year":29347000,
+    "GDP\/Month":2445583
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Tengah",
+    "City":"Kabupaten Morowali",
+    "Population":198968,
+    "GDP\/Year":1003185000,
+    "GDP\/Month":83598750
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kabupaten Bondowoso",
+    "Population":788007,
+    "GDP\/Year":33501000,
+    "GDP\/Month":2791750
+  },
+  {
+    "Region":"Central Java",
+    "Province":"DI Yogyakarta",
+    "City":"Kabupaten GunungKidul",
+    "Population":776926,
+    "GDP\/Year":35504000,
+    "GDP\/Month":2958667
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Barat",
+    "City":"Kabupaten Padang Pariaman",
+    "Population":458310,
+    "GDP\/Year":58386000,
+    "GDP\/Month":4865500
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Selatan",
+    "City":"Kabupaten Musi Rawas",
+    "Population":427723,
+    "GDP\/Year":61857000,
+    "GDP\/Month":5154750
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kabupaten Situbondo",
+    "Population":691635,
+    "GDP\/Year":38677000,
+    "GDP\/Month":3223083
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Barat",
+    "City":"Kabupaten Sanggau",
+    "Population":499074,
+    "GDP\/Year":51965000,
+    "GDP\/Month":4330417
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Selatan",
+    "City":"Kabupaten Wajo",
+    "Population":400699,
+    "GDP\/Year":66711000,
+    "GDP\/Month":5559250
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Nusa Tenggara Barat",
+    "City":"Kota Mataram",
+    "Population":461936,
+    "GDP\/Year":54382000,
+    "GDP\/Month":4531833
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Riau",
+    "City":"Kabupaten Kepulauan Meranti",
+    "Population":211997,
+    "GDP\/Year":128527000,
+    "GDP\/Month":10710583
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kabupaten Purworejo",
+    "Population":809651,
+    "GDP\/Year":31195000,
+    "GDP\/Month":2599583
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kabupaten Rembang",
+    "Population":665501,
+    "GDP\/Year":38775000,
+    "GDP\/Month":3231250
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kabupaten Magetan",
+    "Population":692800,
+    "GDP\/Year":35853000,
+    "GDP\/Month":2987750
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kabupaten Madiun",
+    "Population":737875,
+    "GDP\/Year":33712000,
+    "GDP\/Month":2809333
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Selatan",
+    "City":"Kabupaten Gowa",
+    "Population":825369,
+    "GDP\/Year":37773000,
+    "GDP\/Month":3147750
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kabupaten Trenggalek",
+    "Population":753810,
+    "GDP\/Year":32726000,
+    "GDP\/Month":2727167
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Jambi",
+    "City":"Kabupaten Bungo",
+    "Population":380027,
+    "GDP\/Year":71750000,
+    "GDP\/Month":5979167
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Nusa Tenggara Barat",
+    "City":"Kabupaten Lombok Tengah",
+    "Population":1128716,
+    "GDP\/Year":20368000,
+    "GDP\/Month":1697333
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Selatan",
+    "City":"Kabupaten Lahat",
+    "Population":448141,
+    "GDP\/Year":66582000,
+    "GDP\/Month":5548500
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Tengah",
+    "City":"Kabupaten Kotawaringin Barat",
+    "Population":294602,
+    "GDP\/Year":110403000,
+    "GDP\/Month":9200250
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Tengah",
+    "City":"Kabupaten Parigi Moutong",
+    "Population":461576,
+    "GDP\/Year":51059000,
+    "GDP\/Month":4254917
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Selatan",
+    "City":"Kabupaten Banjar",
+    "Population":590393,
+    "GDP\/Year":40027000,
+    "GDP\/Month":3335583
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Selatan",
+    "City":"Kabupaten Pinrang",
+    "Population":423146,
+    "GDP\/Year":62766000,
+    "GDP\/Month":5230500
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Jambi",
+    "City":"Kabupaten Batanghari",
+    "Population":307361,
+    "GDP\/Year":82609000,
+    "GDP\/Month":6884083
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Utara",
+    "City":"Kabupaten Bulungan",
+    "Population":170239,
+    "GDP\/Year":160710000,
+    "GDP\/Month":13392500
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Utara",
+    "City":"Kabupaten Minahasa",
+    "Population":330843,
+    "GDP\/Year":68017000,
+    "GDP\/Month":5668083
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Barat",
+    "City":"Kabupaten Pasaman Barat",
+    "Population":454053,
+    "GDP\/Year":46259000,
+    "GDP\/Month":3854917
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Lampung",
+    "City":"Kabupaten Pesawaran",
+    "Population":501047,
+    "GDP\/Year":43308000,
+    "GDP\/Month":3609000
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kabupaten Pamekasan",
+    "Population":904965,
+    "GDP\/Year":25424000,
+    "GDP\/Month":2118667
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Nusa Tenggara Barat",
+    "City":"Kabupaten Lombok Barat",
+    "Population":762757,
+    "GDP\/Year":25044000,
+    "GDP\/Month":2087000
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kota Batu",
+    "Population":225408,
+    "GDP\/Year":99487000,
+    "GDP\/Month":8290583
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Barat",
+    "City":"Kabupaten Lima Puluh Kota",
+    "Population":402788,
+    "GDP\/Year":51985000,
+    "GDP\/Month":4332083
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Utara",
+    "City":"Kota Bitung",
+    "Population":216026,
+    "GDP\/Year":105343000,
+    "GDP\/Month":8778583
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Bali",
+    "City":"Kabupaten Karangasem",
+    "Population":538390,
+    "GDP\/Year":40233000,
+    "GDP\/Month":3352750
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kabupaten Pacitan",
+    "Population":588718,
+    "GDP\/Year":35096000,
+    "GDP\/Month":2924667
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kota Tegal",
+    "Population":294477,
+    "GDP\/Year":72279000,
+    "GDP\/Month":6023250
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Lampung",
+    "City":"Kabupaten Tanggamus",
+    "Population":641036,
+    "GDP\/Year":31621000,
+    "GDP\/Month":2635083
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Jambi",
+    "City":"Kabupaten Sarolangun",
+    "Population":313097,
+    "GDP\/Year":74063000,
+    "GDP\/Month":6171917
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Bangka Belitung",
+    "City":"Kabupaten Bangka Barat",
+    "Population":217859,
+    "GDP\/Year":91208000,
+    "GDP\/Month":7600667
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Selatan",
+    "City":"Kabupaten Tanah Laut",
+    "Population":369818,
+    "GDP\/Year":58233000,
+    "GDP\/Month":4852750
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Nusa Tenggara Barat",
+    "City":"Kabupaten Sumbawa",
+    "Population":527715,
+    "GDP\/Year":34509000,
+    "GDP\/Month":2875750
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kota Madiun",
+    "Population":201733,
+    "GDP\/Year":92449000,
+    "GDP\/Month":7704083
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Bangka Belitung",
+    "City":"Kabupaten Bangka",
+    "Population":337755,
+    "GDP\/Year":58480000,
+    "GDP\/Month":4873333
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Tengah",
+    "City":"Kota PalangkaRaya",
+    "Population":315153,
+    "GDP\/Year":84603000,
+    "GDP\/Month":7050250
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Aceh",
+    "City":"Kabupaten Aceh Besar",
+    "Population":442987,
+    "GDP\/Year":42993000,
+    "GDP\/Month":3582750
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Tengah",
+    "City":"Kabupaten Kapuas",
+    "Population":417854,
+    "GDP\/Year":58507000,
+    "GDP\/Month":4875583
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Aceh",
+    "City":"Kabupaten Bireuen",
+    "Population":468696,
+    "GDP\/Year":40039000,
+    "GDP\/Month":3336583
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Barat Daya",
+    "City":"Kota Sorong",
+    "Population":286028,
+    "GDP\/Year":57332000,
+    "GDP\/Month":4777667
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Selatan",
+    "City":"Kabupaten Ogan Komering Ulu Timur",
+    "Population":694832,
+    "GDP\/Year":31504000,
+    "GDP\/Month":2625333
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Jambi",
+    "City":"Kabupaten Tebo",
+    "Population":376541,
+    "GDP\/Year":67299000,
+    "GDP\/Month":5608250
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Maluku",
+    "City":"Kota Ambon",
+    "Population":359661,
+    "GDP\/Year":54699000,
+    "GDP\/Month":4558250
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Selatan",
+    "City":"Kabupaten Balangan",
+    "Population":138950,
+    "GDP\/Year":157579000,
+    "GDP\/Month":13131583
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Selatan",
+    "City":"Kabupaten Ogan Komering Ulu",
+    "Population":390048,
+    "GDP\/Year":53428000,
+    "GDP\/Month":4452333
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Barat",
+    "City":"Kabupaten Solok",
+    "Population":413075,
+    "GDP\/Year":44812000,
+    "GDP\/Month":3734333
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Jambi",
+    "City":"Kabupaten Merangin",
+    "Population":397461,
+    "GDP\/Year":68216000,
+    "GDP\/Month":5684667
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kota PematangSiantar",
+    "Population":279772,
+    "GDP\/Year":62629000,
+    "GDP\/Month":5219083
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Barat",
+    "City":"Kabupaten Tanah Datar",
+    "Population":382674,
+    "GDP\/Year":45066000,
+    "GDP\/Month":3755500
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kabupaten Tapanuli Selatan",
+    "Population":324565,
+    "GDP\/Year":67227000,
+    "GDP\/Month":5602250
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Selatan",
+    "City":"Kabupaten Merauke",
+    "Population":255168,
+    "GDP\/Year":85002000,
+    "GDP\/Month":7083500
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Barat",
+    "City":"Kabupaten Sintang",
+    "Population":457204,
+    "GDP\/Year":46169000,
+    "GDP\/Month":3847417
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Lampung",
+    "City":"Kabupaten Way Kanan",
+    "Population":495058,
+    "GDP\/Year":38656000,
+    "GDP\/Month":3221333
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Barat",
+    "City":"Kabupaten Pesisir Selatan",
+    "Population":533786,
+    "GDP\/Year":35995000,
+    "GDP\/Month":2999583
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kota Salatiga",
+    "Population":198971,
+    "GDP\/Year":89826000,
+    "GDP\/Month":7485500
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Kepulauan Riau",
+    "City":"Kabupaten Karimun",
+    "Population":273946,
+    "GDP\/Year":69608000,
+    "GDP\/Month":5800667
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua",
+    "City":"Kabupaten Jayapura",
+    "Population":203772,
+    "GDP\/Year":117896000,
+    "GDP\/Month":9824667
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Selatan",
+    "City":"Kabupaten Luwu",
+    "Population":385361,
+    "GDP\/Year":59728000,
+    "GDP\/Month":4977333
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Bali",
+    "City":"Kabupaten Jembrana",
+    "Population":330221,
+    "GDP\/Year":51730000,
+    "GDP\/Month":4310833
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Bangka Belitung",
+    "City":"Kota Pangkal Pinang",
+    "Population":242285,
+    "GDP\/Year":82188000,
+    "GDP\/Month":6849000
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kabupaten Mandailing Natal",
+    "Population":501618,
+    "GDP\/Year":40129000,
+    "GDP\/Month":3344083
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Barat",
+    "City":"Kabupaten Polewali Mandar",
+    "Population":492339,
+    "GDP\/Year":35448000,
+    "GDP\/Month":2954000
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Utara",
+    "City":"Kabupaten Minahasa Utara",
+    "Population":229231,
+    "GDP\/Year":87299000,
+    "GDP\/Month":7274917
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Barat Daya",
+    "City":"Kabupaten Sorong",
+    "Population":129669,
+    "GDP\/Year":101106000,
+    "GDP\/Month":8425500
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Tengah",
+    "City":"Kabupaten Donggala",
+    "Population":318613,
+    "GDP\/Year":53143000,
+    "GDP\/Month":4428583
+  },
+  {
+    "Region":"West Java",
+    "Province":"Jawa Barat",
+    "City":"Kota Sukabumi",
+    "Population":370096,
+    "GDP\/Year":44760000,
+    "GDP\/Month":3730000
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Gorontalo",
+    "City":"Kabupaten Gorontalo",
+    "Population":423981,
+    "GDP\/Year":41746000,
+    "GDP\/Month":3478833
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Selatan",
+    "City":"Kabupaten Bulukumba",
+    "Population":480672,
+    "GDP\/Year":44477000,
+    "GDP\/Month":3706417
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Selatan",
+    "City":"Kabupaten Sidenreng Rappang",
+    "Population":332560,
+    "GDP\/Year":59305000,
+    "GDP\/Month":4942083
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Aceh",
+    "City":"Kabupaten Aceh Timur",
+    "Population":461391,
+    "GDP\/Year":33666000,
+    "GDP\/Month":2805500
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Nusa Tenggara Barat",
+    "City":"Kabupaten Bima",
+    "Population":543582,
+    "GDP\/Year":27153000,
+    "GDP\/Month":2262750
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Tenggara",
+    "City":"Kabupaten Konawe Selatan",
+    "Population":332389,
+    "GDP\/Year":53949000,
+    "GDP\/Month":4495750
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kota Probolinggo",
+    "Population":243746,
+    "GDP\/Year":61614000,
+    "GDP\/Month":5134500
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kabupaten Padang Lawas Utara",
+    "Population":273586,
+    "GDP\/Year":63548000,
+    "GDP\/Month":5295667
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Barat",
+    "City":"Kabupaten Mamuju",
+    "Population":288382,
+    "GDP\/Year":53928000,
+    "GDP\/Month":4494000
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kota Binjai",
+    "Population":315609,
+    "GDP\/Year":50750000,
+    "GDP\/Month":4229167
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Aceh",
+    "City":"Kabupaten Pidie",
+    "Population":451076,
+    "GDP\/Year":32150000,
+    "GDP\/Month":2679167
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kabupaten Padang Lawas",
+    "Population":271274,
+    "GDP\/Year":65288000,
+    "GDP\/Month":5440667
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Lampung",
+    "City":"Kabupaten Tulang Bawang Barat",
+    "Population":312516,
+    "GDP\/Year":52210000,
+    "GDP\/Month":4350833
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Lampung",
+    "City":"Kabupaten Pringsewu",
+    "Population":444834,
+    "GDP\/Year":35552000,
+    "GDP\/Month":2962667
+  },
+  {
+    "Region":"West Java",
+    "Province":"Jawa Barat",
+    "City":"Kabupaten Pangandaran",
+    "Population":447272,
+    "GDP\/Year":35647000,
+    "GDP\/Month":2970583
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Selatan",
+    "City":"Kabupaten Luwu Utara",
+    "Population":335161,
+    "GDP\/Year":58310000,
+    "GDP\/Month":4859167
+  },
+  {
+    "Region":"Central Java",
+    "Province":"DI Yogyakarta",
+    "City":"Kabupaten Kulon Progo",
+    "Population":444994,
+    "GDP\/Year":37977000,
+    "GDP\/Month":3164750
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Utara",
+    "City":"Kabupaten Malinau",
+    "Population":87582,
+    "GDP\/Year":210433000,
+    "GDP\/Month":17536083
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Barat",
+    "City":"Kabupaten Dharmasraya",
+    "Population":242192,
+    "GDP\/Year":58714000,
+    "GDP\/Month":4892833
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Aceh",
+    "City":"Kota Lhokseumawe",
+    "Population":198705,
+    "GDP\/Year":59122000,
+    "GDP\/Month":4926833
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Selatan",
+    "City":"Kabupaten Ogan Ilir",
+    "Population":446020,
+    "GDP\/Year":34945000,
+    "GDP\/Month":2912083
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kota Pekalongan",
+    "Population":318221,
+    "GDP\/Year":45989000,
+    "GDP\/Month":3832417
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Timur",
+    "City":"Kabupaten Penajam Paser Utara",
+    "Population":202067,
+    "GDP\/Year":87144000,
+    "GDP\/Month":7262000
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Tengah",
+    "City":"Kabupaten Nabire",
+    "Population":179174,
+    "GDP\/Year":85358000,
+    "GDP\/Month":7113167
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Barat",
+    "City":"Kabupaten Pasangkayu",
+    "Population":183376,
+    "GDP\/Year":76796000,
+    "GDP\/Month":6399667
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Tengah",
+    "City":"Kabupaten Morowali Utara",
+    "Population":154004,
+    "GDP\/Year":236449000,
+    "GDP\/Month":19704083
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Barat",
+    "City":"Kabupaten Landak",
+    "Population":415033,
+    "GDP\/Year":35713000,
+    "GDP\/Month":2976083
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kabupaten Tapanuli Tengah",
+    "Population":369482,
+    "GDP\/Year":34619000,
+    "GDP\/Month":2884917
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Tengah",
+    "City":"Kabupaten Barito Utara",
+    "Population":159848,
+    "GDP\/Year":86331000,
+    "GDP\/Month":7194250
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Lampung",
+    "City":"Kabupaten Mesuji",
+    "Population":241280,
+    "GDP\/Year":58582000,
+    "GDP\/Month":4881833
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Barat",
+    "City":"Kota Singkawang",
+    "Population":249954,
+    "GDP\/Year":56062000,
+    "GDP\/Month":4671833
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Barat",
+    "City":"Kabupaten Manokwari",
+    "Population":205212,
+    "GDP\/Year":55264000,
+    "GDP\/Month":4605333
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Barat",
+    "City":"Kabupaten Sijunjung",
+    "Population":247323,
+    "GDP\/Year":50609000,
+    "GDP\/Month":4217417
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Selatan",
+    "City":"Kabupaten Sinjai",
+    "Population":276269,
+    "GDP\/Year":59071000,
+    "GDP\/Month":4922583
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Maluku Utara",
+    "City":"Kota Ternate",
+    "Population":210836,
+    "GDP\/Year":70949000,
+    "GDP\/Month":5912417
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kabupaten Dairi",
+    "Population":333335,
+    "GDP\/Year":38398000,
+    "GDP\/Month":3199833
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Aceh",
+    "City":"Kabupaten Nagan Raya",
+    "Population":181103,
+    "GDP\/Year":70463000,
+    "GDP\/Month":5871917
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Bangka Belitung",
+    "City":"Kabupaten Belitung",
+    "Population":192405,
+    "GDP\/Year":73933000,
+    "GDP\/Month":6161083
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Selatan",
+    "City":"Kabupaten Tapin",
+    "Population":202061,
+    "GDP\/Year":72445000,
+    "GDP\/Month":6037083
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Barat",
+    "City":"Kabupaten Kapuas Hulu",
+    "Population":276988,
+    "GDP\/Year":53963000,
+    "GDP\/Month":4496917
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Selatan",
+    "City":"Kabupaten Soppeng",
+    "Population":241333,
+    "GDP\/Year":67261000,
+    "GDP\/Month":5605083
+  },
+  {
+    "Region":"Central Java",
+    "Province":"Jawa Tengah",
+    "City":"Kota Magelang",
+    "Population":128709,
+    "GDP\/Year":96560000,
+    "GDP\/Month":8046667
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Selatan",
+    "City":"Kabupaten Jeneponto",
+    "Population":423005,
+    "GDP\/Year":31165000,
+    "GDP\/Month":2597083
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Bangka Belitung",
+    "City":"Kabupaten Bangka Selatan",
+    "Population":216079,
+    "GDP\/Year":57695000,
+    "GDP\/Month":4807917
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Tengah",
+    "City":"Kabupaten Sigi",
+    "Population":273460,
+    "GDP\/Year":46534000,
+    "GDP\/Month":3877833
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Jambi",
+    "City":"Kabupaten Kerinci",
+    "Population":268951,
+    "GDP\/Year":57339000,
+    "GDP\/Month":4778250
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Tenggara",
+    "City":"Kota Bau Bau",
+    "Population":163793,
+    "GDP\/Year":72416000,
+    "GDP\/Month":6034667
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Tengah",
+    "City":"Kabupaten Poso",
+    "Population":253350,
+    "GDP\/Year":50139000,
+    "GDP\/Month":4178250
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Bangka Belitung",
+    "City":"Kabupaten Bangka Tengah",
+    "Population":210684,
+    "GDP\/Year":56134000,
+    "GDP\/Month":4677833
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Selatan",
+    "City":"Kabupaten Takalar",
+    "Population":332863,
+    "GDP\/Year":42358000,
+    "GDP\/Month":3529833
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Barat",
+    "City":"Kabupaten Pasaman",
+    "Population":313837,
+    "GDP\/Year":38246000,
+    "GDP\/Month":3187167
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Aceh",
+    "City":"Kabupaten Aceh Barat",
+    "Population":209220,
+    "GDP\/Year":67948000,
+    "GDP\/Month":5662333
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Tenggara",
+    "City":"Kabupaten Konawe",
+    "Population":269128,
+    "GDP\/Year":75702000,
+    "GDP\/Month":6308500
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Aceh",
+    "City":"Kabupaten Aceh Tamiang",
+    "Population":312061,
+    "GDP\/Year":37349000,
+    "GDP\/Month":3112417
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Tenggara",
+    "City":"Kabupaten Kolaka Utara",
+    "Population":143604,
+    "GDP\/Year":82701000,
+    "GDP\/Month":6891750
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Bengkulu",
+    "City":"Kabupaten Rejang Lebong",
+    "Population":288582,
+    "GDP\/Year":45238000,
+    "GDP\/Month":3769833
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Tengah",
+    "City":"Kabupaten Seruyan",
+    "Population":159849,
+    "GDP\/Year":72331000,
+    "GDP\/Month":6027583
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Aceh",
+    "City":"Kabupaten Aceh Tengah",
+    "Population":232606,
+    "GDP\/Year":47284000,
+    "GDP\/Month":3940333
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Barat",
+    "City":"Kota Bukittinggi",
+    "Population":141804,
+    "GDP\/Year":93968000,
+    "GDP\/Month":7830667
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Bali",
+    "City":"Kabupaten Klungkung",
+    "Population":223723,
+    "GDP\/Year":52628000,
+    "GDP\/Month":4385667
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Utara",
+    "City":"Kabupaten Minahasa Selatan",
+    "Population":243297,
+    "GDP\/Year":52242000,
+    "GDP\/Month":4353500
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Selatan",
+    "City":"Kota Banjarbaru",
+    "Population":285546,
+    "GDP\/Year":53088000,
+    "GDP\/Month":4424000
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kota Pasuruan",
+    "Population":213469,
+    "GDP\/Year":51087000,
+    "GDP\/Month":4257250
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kabupaten Tapanuli Utara",
+    "Population":331475,
+    "GDP\/Year":34494000,
+    "GDP\/Month":2874500
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Gorontalo",
+    "City":"Kota Gorontalo",
+    "Population":204360,
+    "GDP\/Year":54073000,
+    "GDP\/Month":4506083
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Selatan",
+    "City":"Kabupaten Barito Kuala",
+    "Population":329799,
+    "GDP\/Year":34292000,
+    "GDP\/Month":2857667
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Tengah",
+    "City":"Kabupaten Toli-Toli",
+    "Population":242783,
+    "GDP\/Year":47349000,
+    "GDP\/Month":3945750
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Selatan",
+    "City":"Kabupaten Ogan Komering Ulu Selatan",
+    "Population":406938,
+    "GDP\/Year":27724000,
+    "GDP\/Month":2310333
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Tengah",
+    "City":"Kabupaten Murung Raya",
+    "Population":124291,
+    "GDP\/Year":100104000,
+    "GDP\/Month":8342000
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Maluku",
+    "City":"Kabupaten Maluku Tengah",
+    "Population":432361,
+    "GDP\/Year":25983000,
+    "GDP\/Month":2165250
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Selatan",
+    "City":"Kabupaten Musi Rawas Utara",
+    "Population":203688,
+    "GDP\/Year":48869000,
+    "GDP\/Month":4072417
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kota TanjungBalai",
+    "Population":187939,
+    "GDP\/Year":65758000,
+    "GDP\/Month":5479833
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Barat",
+    "City":"Kabupaten Bengkayang",
+    "Population":295966,
+    "GDP\/Year":40333000,
+    "GDP\/Month":3361083
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Bangka Belitung",
+    "City":"Kabupaten Belitung Timur",
+    "Population":132495,
+    "GDP\/Year":82609000,
+    "GDP\/Month":6884083
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kabupaten Toba",
+    "Population":220508,
+    "GDP\/Year":47455000,
+    "GDP\/Month":3954583
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Selatan",
+    "City":"Kota Prabumulih",
+    "Population":213523,
+    "GDP\/Year":51808000,
+    "GDP\/Month":4317333
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Bengkulu",
+    "City":"Kabupaten Bengkulu Utara",
+    "Population":309773,
+    "GDP\/Year":41214000,
+    "GDP\/Month":3434500
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Tengah",
+    "City":"Kabupaten Barito Timur",
+    "Population":118665,
+    "GDP\/Year":91909000,
+    "GDP\/Month":7659083
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Selatan",
+    "City":"Kota Palopo",
+    "Population":182898,
+    "GDP\/Year":56647000,
+    "GDP\/Month":4720583
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Barat",
+    "City":"Kabupaten Mempawah",
+    "Population":314148,
+    "GDP\/Year":39506000,
+    "GDP\/Month":3292167
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Utara",
+    "City":"Kabupaten Bolaang Mongondow",
+    "Population":257378,
+    "GDP\/Year":44762000,
+    "GDP\/Month":3730167
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Selatan",
+    "City":"Kabupaten Bantaeng",
+    "Population":217267,
+    "GDP\/Year":65483000,
+    "GDP\/Month":5456917
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Nusa Tenggara Barat",
+    "City":"Kabupaten Dompu",
+    "Population":277837,
+    "GDP\/Year":36120000,
+    "GDP\/Month":3010000
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Tenggara",
+    "City":"Kabupaten Muna",
+    "Population":233470,
+    "GDP\/Year":41623000,
+    "GDP\/Month":3468583
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Lampung",
+    "City":"Kabupaten Lampung Barat",
+    "Population":313756,
+    "GDP\/Year":31347000,
+    "GDP\/Month":2612250
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Tengah",
+    "City":"Kabupaten Katingan",
+    "Population":181963,
+    "GDP\/Year":67940000,
+    "GDP\/Month":5661667
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kota Mojokerto",
+    "Population":142272,
+    "GDP\/Year":62684000,
+    "GDP\/Month":5223667
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Selatan",
+    "City":"Kabupaten Hulu Sungai Tengah",
+    "Population":271505,
+    "GDP\/Year":34850000,
+    "GDP\/Month":2904167
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Nusa Tenggara Timur",
+    "City":"Kabupaten Kupang",
+    "Population":391539,
+    "GDP\/Year":25954000,
+    "GDP\/Month":2162833
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Nusa Tenggara Timur",
+    "City":"Kabupaten Timor Tengah Selatan",
+    "Population":490642,
+    "GDP\/Year":21283000,
+    "GDP\/Month":1773583
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Selatan",
+    "City":"Kota ParePare",
+    "Population":163314,
+    "GDP\/Year":61970000,
+    "GDP\/Month":5164167
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Selatan",
+    "City":"Kabupaten Toraja Utara",
+    "Population":266513,
+    "GDP\/Year":47726000,
+    "GDP\/Month":3977167
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Jawa Timur",
+    "City":"Kota Blitar",
+    "Population":161204,
+    "GDP\/Year":59326000,
+    "GDP\/Month":4943833
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Pegunungan",
+    "City":"Kabupaten Jayawijaya",
+    "Population":276288,
+    "GDP\/Year":40727000,
+    "GDP\/Month":3393917
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Selatan",
+    "City":"Kabupaten Hulu Sungai Selatan",
+    "Population":239471,
+    "GDP\/Year":41467000,
+    "GDP\/Month":3455583
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Jambi",
+    "City":"Kota Sungai Penuh",
+    "Population":102224,
+    "GDP\/Year":101944000,
+    "GDP\/Month":8495333
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Tenggara",
+    "City":"Kabupaten Bombana",
+    "Population":168055,
+    "GDP\/Year":56988000,
+    "GDP\/Month":4749000
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Selatan",
+    "City":"Kabupaten Penukal Abab Lematang Ilir",
+    "Population":214795,
+    "GDP\/Year":45701000,
+    "GDP\/Month":3808417
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Selatan",
+    "City":"Kabupaten Barru",
+    "Population":196001,
+    "GDP\/Year":52275000,
+    "GDP\/Month":4356250
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Bali",
+    "City":"Kabupaten Bangli",
+    "Population":260526,
+    "GDP\/Year":32275000,
+    "GDP\/Month":2689583
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Selatan",
+    "City":"Kabupaten Enrekang",
+    "Population":234470,
+    "GDP\/Year":43962000,
+    "GDP\/Month":3663500
+  },
+  {
+    "Region":"Jakarta - Banten",
+    "Province":"DKI Jakarta",
+    "City":"Kabupaten Kepulauan Seribu",
+    "Population":30334,
+    "GDP\/Year":281266000,
+    "GDP\/Month":23438833
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Gorontalo",
+    "City":"Kabupaten Pohuwato",
+    "Population":162989,
+    "GDP\/Year":55794000,
+    "GDP\/Month":4649500
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Barat",
+    "City":"Kota Payakumbuh",
+    "Population":149077,
+    "GDP\/Year":64206000,
+    "GDP\/Month":5350500
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Tengah",
+    "City":"Kabupaten Barito Selatan",
+    "Population":137914,
+    "GDP\/Year":65475000,
+    "GDP\/Month":5456250
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Aceh",
+    "City":"Kabupaten Aceh Selatan",
+    "Population":239629,
+    "GDP\/Year":30853000,
+    "GDP\/Month":2571083
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Selatan",
+    "City":"Kabupaten Tana Toraja",
+    "Population":258934,
+    "GDP\/Year":34739000,
+    "GDP\/Month":2894917
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kabupaten Nias Selatan",
+    "Population":369817,
+    "GDP\/Year":23409000,
+    "GDP\/Month":1950750
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Lampung",
+    "City":"Kota Metro",
+    "Population":182293,
+    "GDP\/Year":48264000,
+    "GDP\/Month":4022000
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Selatan",
+    "City":"Kota Lubuk Linggau",
+    "Population":247550,
+    "GDP\/Year":35432000,
+    "GDP\/Month":2952667
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Tengah",
+    "City":"Kabupaten Buol",
+    "Population":162273,
+    "GDP\/Year":51137000,
+    "GDP\/Month":4261417
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kota Padangsidimpuan",
+    "Population":231982,
+    "GDP\/Year":35727000,
+    "GDP\/Month":2977250
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Barat",
+    "City":"Kabupaten Sekadau",
+    "Population":225494,
+    "GDP\/Year":42389000,
+    "GDP\/Month":3532417
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kabupaten Humbang Hasundutan",
+    "Population":211022,
+    "GDP\/Year":39949000,
+    "GDP\/Month":3329083
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Nusa Tenggara Timur",
+    "City":"Kabupaten Ende",
+    "Population":283806,
+    "GDP\/Year":28025000,
+    "GDP\/Month":2335417
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua",
+    "City":"Kabupaten Biak Numfor",
+    "Population":150318,
+    "GDP\/Year":46470000,
+    "GDP\/Month":3872500
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Nusa Tenggara Timur",
+    "City":"Kabupaten Sumba Timur",
+    "Population":277290,
+    "GDP\/Year":30086000,
+    "GDP\/Month":2507167
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Barat",
+    "City":"Kabupaten Solok Selatan",
+    "Population":181525,
+    "GDP\/Year":38905000,
+    "GDP\/Month":3242083
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kota Tebing Tinggi",
+    "Population":184064,
+    "GDP\/Year":43514000,
+    "GDP\/Month":3626167
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Tengah",
+    "City":"Kabupaten Tojo Una Una",
+    "Population":173534,
+    "GDP\/Year":43054000,
+    "GDP\/Month":3587833
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Aceh",
+    "City":"Kota Langsa",
+    "Population":183914,
+    "GDP\/Year":37006000,
+    "GDP\/Month":3083833
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Maluku Utara",
+    "City":"Kabupaten Halmahera Utara",
+    "Population":206233,
+    "GDP\/Year":34566000,
+    "GDP\/Month":2880500
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Utara",
+    "City":"Kabupaten Tana Tidung",
+    "Population":30036,
+    "GDP\/Year":330149000,
+    "GDP\/Month":27512417
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Maluku Utara",
+    "City":"Kabupaten Halmahera Selatan",
+    "Population":258564,
+    "GDP\/Year":79448000,
+    "GDP\/Month":6620667
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Aceh",
+    "City":"Kabupaten Bener Meriah",
+    "Population":181376,
+    "GDP\/Year":37903000,
+    "GDP\/Month":3158583
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Bengkulu",
+    "City":"Kabupaten Bengkulu Selatan",
+    "Population":177137,
+    "GDP\/Year":45375000,
+    "GDP\/Month":3781250
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Nusa Tenggara Barat",
+    "City":"Kabupaten Lombok Utara",
+    "Population":269989,
+    "GDP\/Year":22874000,
+    "GDP\/Month":1906167
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Selatan",
+    "City":"Kabupaten Empat Lawang",
+    "Population":336783,
+    "GDP\/Year":19448000,
+    "GDP\/Month":1620667
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Tengah",
+    "City":"Kabupaten Lamandau",
+    "Population":114257,
+    "GDP\/Year":79717000,
+    "GDP\/Month":6643083
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kota Sibolga",
+    "Population":100282,
+    "GDP\/Year":78494000,
+    "GDP\/Month":6541167
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Barat",
+    "City":"Kota Pariaman",
+    "Population":103835,
+    "GDP\/Year":69170000,
+    "GDP\/Month":5764167
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Nusa Tenggara Timur",
+    "City":"Kabupaten Flores Timur",
+    "Population":289881,
+    "GDP\/Year":22034000,
+    "GDP\/Month":1836167
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Aceh",
+    "City":"Kabupaten Aceh Tenggara",
+    "Population":235589,
+    "GDP\/Year":28742000,
+    "GDP\/Month":2395167
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Utara",
+    "City":"Kabupaten Minahasa Tenggara",
+    "Population":121554,
+    "GDP\/Year":61067000,
+    "GDP\/Month":5088917
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Selatan",
+    "City":"Kabupaten Boven Digoel",
+    "Population":71997,
+    "GDP\/Year":84982000,
+    "GDP\/Month":7081833
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Barat",
+    "City":"Kabupaten Majene",
+    "Population":190223,
+    "GDP\/Year":35329000,
+    "GDP\/Month":2944083
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Barat",
+    "City":"Kabupaten Fak Fak",
+    "Population":93997,
+    "GDP\/Year":69984000,
+    "GDP\/Month":5832000
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Barat",
+    "City":"Kabupaten Melawi",
+    "Population":217600,
+    "GDP\/Year":29739000,
+    "GDP\/Month":2478250
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Selatan",
+    "City":"Kabupaten Kepulauan Selayar",
+    "Population":143096,
+    "GDP\/Year":58447000,
+    "GDP\/Month":4870583
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Gorontalo",
+    "City":"Kabupaten Boalemo",
+    "Population":152851,
+    "GDP\/Year":45564000,
+    "GDP\/Month":3797000
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kota Gunungsitoli",
+    "Population":138297,
+    "GDP\/Year":50415000,
+    "GDP\/Month":4201250
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Bengkulu",
+    "City":"Kabupaten MukoMuko",
+    "Population":205602,
+    "GDP\/Year":37513000,
+    "GDP\/Month":3126083
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Tengah",
+    "City":"Kabupaten Gunung Mas",
+    "Population":134482,
+    "GDP\/Year":67075000,
+    "GDP\/Month":5589583
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Nusa Tenggara Timur",
+    "City":"Kabupaten Sikka",
+    "Population":346614,
+    "GDP\/Year":19850000,
+    "GDP\/Month":1654167
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Tengah",
+    "City":"Kabupaten Pulang Pisau",
+    "Population":144663,
+    "GDP\/Year":54908000,
+    "GDP\/Month":4575667
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Selatan",
+    "City":"Kabupaten Hulu Sungai Utara",
+    "Population":238250,
+    "GDP\/Year":27887000,
+    "GDP\/Month":2323917
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Tenggara",
+    "City":"Kabupaten Kolaka Timur",
+    "Population":130691,
+    "GDP\/Year":48117000,
+    "GDP\/Month":4009750
+  },
+  {
+    "Region":"West Java",
+    "Province":"Jawa Barat",
+    "City":"Kota Banjar",
+    "Population":209317,
+    "GDP\/Year":26451000,
+    "GDP\/Month":2204250
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Lampung",
+    "City":"Kabupaten Pesisir Barat",
+    "Population":177430,
+    "GDP\/Year":35622000,
+    "GDP\/Month":2968500
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kabupaten Samosir",
+    "Population":149875,
+    "GDP\/Year":42639000,
+    "GDP\/Month":3553250
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Tengah",
+    "City":"Kabupaten Paniai",
+    "Population":125763,
+    "GDP\/Year":22570000,
+    "GDP\/Month":1880833
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Aceh",
+    "City":"Kabupaten Aceh Barat Daya",
+    "Population":156128,
+    "GDP\/Year":33721000,
+    "GDP\/Month":2810083
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Barat",
+    "City":"Kabupaten Kepulauan Mentawai",
+    "Population":97837,
+    "GDP\/Year":67335000,
+    "GDP\/Month":5611250
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Nusa Tenggara Timur",
+    "City":"Kabupaten Manggarai",
+    "Population":349836,
+    "GDP\/Year":17771000,
+    "GDP\/Month":1480917
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Gorontalo",
+    "City":"Kabupaten Bone Bolango",
+    "Population":174788,
+    "GDP\/Year":35448000,
+    "GDP\/Month":2954000
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Nusa Tenggara Barat",
+    "City":"Kota Bima",
+    "Population":165113,
+    "GDP\/Year":32479000,
+    "GDP\/Month":2706583
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Utara",
+    "City":"Kabupaten Kepulauan Sangihe",
+    "Population":135860,
+    "GDP\/Year":43187000,
+    "GDP\/Month":3598917
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Utara",
+    "City":"Kota Tomohon",
+    "Population":103812,
+    "GDP\/Year":56563000,
+    "GDP\/Month":4713583
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Tenggara",
+    "City":"Kabupaten Wakatobi",
+    "Population":118793,
+    "GDP\/Year":51916000,
+    "GDP\/Month":4326333
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua",
+    "City":"Kabupaten Kepulauan Yapen",
+    "Population":116214,
+    "GDP\/Year":44479000,
+    "GDP\/Month":3706583
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Kepulauan Riau",
+    "City":"Kabupaten Lingga",
+    "Population":101039,
+    "GDP\/Year":54936000,
+    "GDP\/Month":4578000
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Nusa Tenggara Timur",
+    "City":"Kabupaten Belu",
+    "Population":232788,
+    "GDP\/Year":25163000,
+    "GDP\/Month":2096917
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Nusa Tenggara Timur",
+    "City":"Kabupaten Timor Tengah Utara",
+    "Population":276032,
+    "GDP\/Year":18717000,
+    "GDP\/Month":1559750
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Bengkulu",
+    "City":"Kabupaten Bengkulu Tengah",
+    "Population":126339,
+    "GDP\/Year":55284000,
+    "GDP\/Month":4607000
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Bengkulu",
+    "City":"Kabupaten Seluma",
+    "Population":216028,
+    "GDP\/Year":29171000,
+    "GDP\/Month":2430917
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Barat",
+    "City":"Kota Solok",
+    "Population":85553,
+    "GDP\/Year":69988000,
+    "GDP\/Month":5832333
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Bengkulu",
+    "City":"Kabupaten Kepahiang",
+    "Population":151910,
+    "GDP\/Year":40072000,
+    "GDP\/Month":3339333
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Tenggara",
+    "City":"Kabupaten Buton",
+    "Population":122024,
+    "GDP\/Year":43410000,
+    "GDP\/Month":3617500
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Tengah",
+    "City":"Kabupaten Sukamara",
+    "Population":67234,
+    "GDP\/Year":95831000,
+    "GDP\/Month":7985917
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Barat",
+    "City":"Kota Sawahlunto",
+    "Population":68559,
+    "GDP\/Year":73598000,
+    "GDP\/Month":6133167
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Tenggara",
+    "City":"Kabupaten Konawe Utara",
+    "Population":83449,
+    "GDP\/Year":77302000,
+    "GDP\/Month":6441833
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Tengah",
+    "City":"Kabupaten Banggai Kepulauan",
+    "Population":130008,
+    "GDP\/Year":43165000,
+    "GDP\/Month":3597083
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Aceh",
+    "City":"Kabupaten Pidie Jaya",
+    "Population":166517,
+    "GDP\/Year":28383000,
+    "GDP\/Month":2365250
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kabupaten Nias",
+    "Population":147989,
+    "GDP\/Year":34085000,
+    "GDP\/Month":2840417
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Barat",
+    "City":"Kota Padang Panjang",
+    "Population":63895,
+    "GDP\/Year":80012000,
+    "GDP\/Month":6667667
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Barat",
+    "City":"Kabupaten Kayong Utara",
+    "Population":126898,
+    "GDP\/Year":43166000,
+    "GDP\/Month":3597167
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Barat Daya",
+    "City":"Kabupaten Raja Ampat",
+    "Population":72865,
+    "GDP\/Year":58576000,
+    "GDP\/Month":4881333
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kabupaten Nias Utara",
+    "Population":153338,
+    "GDP\/Year":30190000,
+    "GDP\/Month":2515833
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Nusa Tenggara Timur",
+    "City":"Kabupaten Ngada",
+    "Population":169445,
+    "GDP\/Year":25672000,
+    "GDP\/Month":2139333
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Nusa Tenggara Timur",
+    "City":"Kabupaten Sumba Barat Daya",
+    "Population":355022,
+    "GDP\/Year":14995000,
+    "GDP\/Month":1249583
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Utara",
+    "City":"Kota Kotamobagu",
+    "Population":121526,
+    "GDP\/Year":40400000,
+    "GDP\/Month":3366667
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Selatan",
+    "City":"Kota Pagar Alam",
+    "Population":153271,
+    "GDP\/Year":25543000,
+    "GDP\/Month":2128583
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Bengkulu",
+    "City":"Kabupaten Kaur",
+    "Population":136533,
+    "GDP\/Year":37416000,
+    "GDP\/Month":3118000
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Nusa Tenggara Timur",
+    "City":"Kabupaten Manggarai Barat",
+    "Population":290688,
+    "GDP\/Year":16629000,
+    "GDP\/Month":1385750
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Maluku",
+    "City":"Kabupaten Kepulauan Aru",
+    "Population":112531,
+    "GDP\/Year":43620000,
+    "GDP\/Month":3635000
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Barat",
+    "City":"Kabupaten Mamuju Tengah",
+    "Population":144810,
+    "GDP\/Year":31387000,
+    "GDP\/Month":2615583
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Gorontalo",
+    "City":"Kabupaten Gorontalo Utara",
+    "Population":131991,
+    "GDP\/Year":33244000,
+    "GDP\/Month":2770333
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Maluku Utara",
+    "City":"Kabupaten Halmahera Timur",
+    "Population":100473,
+    "GDP\/Year":54934000,
+    "GDP\/Month":4577833
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Barat",
+    "City":"Kabupaten Mamasa",
+    "Population":167611,
+    "GDP\/Year":21812000,
+    "GDP\/Month":1817667
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Tenggara",
+    "City":"Kabupaten Buton Utara",
+    "Population":74718,
+    "GDP\/Year":61238000,
+    "GDP\/Month":5103167
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Maluku",
+    "City":"Kabupaten Seram Bagian Timur",
+    "Population":140972,
+    "GDP\/Year":25034000,
+    "GDP\/Month":2086167
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Bengkulu",
+    "City":"Kabupaten Lebong",
+    "Population":115520,
+    "GDP\/Year":40991000,
+    "GDP\/Month":3415917
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Aceh",
+    "City":"Kabupaten Gayo Lues",
+    "Population":107506,
+    "GDP\/Year":33552000,
+    "GDP\/Month":2796000
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Aceh",
+    "City":"Kabupaten Aceh Jaya",
+    "Population":101407,
+    "GDP\/Year":36357000,
+    "GDP\/Month":3029750
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua",
+    "City":"Kabupaten Keerom",
+    "Population":74332,
+    "GDP\/Year":56367000,
+    "GDP\/Month":4697250
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Nusa Tenggara Timur",
+    "City":"Kabupaten Manggarai Timur",
+    "Population":305268,
+    "GDP\/Year":14414000,
+    "GDP\/Month":1201167
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Tenggara",
+    "City":"Kabupaten Buton Selatan",
+    "Population":102881,
+    "GDP\/Year":37815000,
+    "GDP\/Month":3151250
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Nusa Tenggara Timur",
+    "City":"Kabupaten Alor",
+    "Population":229730,
+    "GDP\/Year":17810000,
+    "GDP\/Month":1484167
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Maluku Utara",
+    "City":"Kota Tidore Kepulauan",
+    "Population":121952,
+    "GDP\/Year":31980000,
+    "GDP\/Month":2665000
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Maluku",
+    "City":"Kabupaten Seram Bagian Barat",
+    "Population":217389,
+    "GDP\/Year":18037000,
+    "GDP\/Month":1503083
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Maluku",
+    "City":"Kabupaten Maluku Tenggara",
+    "Population":129169,
+    "GDP\/Year":34920000,
+    "GDP\/Month":2910000
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Nusa Tenggara Timur",
+    "City":"Kabupaten Rote Ndao",
+    "Population":154027,
+    "GDP\/Year":25604000,
+    "GDP\/Month":2133667
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Utara",
+    "City":"Kabupaten Bolaang Mongondow Timur",
+    "Population":91344,
+    "GDP\/Year":45221000,
+    "GDP\/Month":3768417
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Nusa Tenggara Timur",
+    "City":"Kabupaten Malaka",
+    "Population":210908,
+    "GDP\/Year":19481000,
+    "GDP\/Month":1623417
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Selatan",
+    "City":"Kabupaten Mappi",
+    "Population":114153,
+    "GDP\/Year":33308000,
+    "GDP\/Month":2775667
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Barat",
+    "City":"Kabupaten Kaimana",
+    "Population":64938,
+    "GDP\/Year":46446000,
+    "GDP\/Month":3870500
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Aceh",
+    "City":"Kabupaten Aceh Singkil",
+    "Population":140461,
+    "GDP\/Year":25361000,
+    "GDP\/Month":2113417
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Tenggara",
+    "City":"Kabupaten Muna Barat",
+    "Population":91571,
+    "GDP\/Year":38933000,
+    "GDP\/Month":3244417
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua",
+    "City":"Kabupaten Sarmi",
+    "Population":45084,
+    "GDP\/Year":88756000,
+    "GDP\/Month":7396333
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Kalimantan Timur",
+    "City":"Kabupaten Mahakam Ulu",
+    "Population":39715,
+    "GDP\/Year":110202000,
+    "GDP\/Month":9183500
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Tengah",
+    "City":"Kabupaten Banggai Laut",
+    "Population":77830,
+    "GDP\/Year":43549000,
+    "GDP\/Month":3629083
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Maluku",
+    "City":"Kabupaten Kepulauan Tanimbar",
+    "Population":132337,
+    "GDP\/Year":27728000,
+    "GDP\/Month":2310667
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Aceh",
+    "City":"Kabupaten Simeulue",
+    "Population":96812,
+    "GDP\/Year":31944000,
+    "GDP\/Month":2662000
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Utara",
+    "City":"Kabupaten Bolaang Mongondow Utara",
+    "Population":88002,
+    "GDP\/Year":40645000,
+    "GDP\/Month":3387083
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Tenggara",
+    "City":"Kabupaten Buton Tengah",
+    "Population":121745,
+    "GDP\/Year":26136000,
+    "GDP\/Month":2178000
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Maluku Utara",
+    "City":"Kabupaten Kepulauan Sula",
+    "Population":100635,
+    "GDP\/Year":30920000,
+    "GDP\/Month":2576667
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Utara",
+    "City":"Kabupaten Kepulauan Talaud",
+    "Population":100376,
+    "GDP\/Year":31516000,
+    "GDP\/Month":2626333
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Maluku Utara",
+    "City":"Kabupaten Halmahera Barat",
+    "Population":139764,
+    "GDP\/Year":21386000,
+    "GDP\/Month":1782167
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Utara",
+    "City":"Kabupaten Kep. Siau Tagulandang Biaro",
+    "Population":70528,
+    "GDP\/Year":45866000,
+    "GDP\/Month":3822167
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Maluku",
+    "City":"Kabupaten Buru",
+    "Population":142347,
+    "GDP\/Year":22256000,
+    "GDP\/Month":1854667
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Pegunungan",
+    "City":"Kabupaten Yahukimo",
+    "Population":356021,
+    "GDP\/Year":8478000,
+    "GDP\/Month":706500
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Selatan",
+    "City":"Kabupaten Asmat",
+    "Population":120902,
+    "GDP\/Year":28767000,
+    "GDP\/Month":2397250
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Maluku",
+    "City":"Kota Tual",
+    "Population":90470,
+    "GDP\/Year":36846000,
+    "GDP\/Month":3070500
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Maluku Utara",
+    "City":"Kabupaten Halmahera Tengah",
+    "Population":106500,
+    "GDP\/Year":522766000,
+    "GDP\/Month":43563833
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Nusa Tenggara Timur",
+    "City":"Kabupaten Sumba Barat",
+    "Population":141760,
+    "GDP\/Year":19387000,
+    "GDP\/Month":1615583
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua",
+    "City":"Kabupaten Waropen",
+    "Population":38840,
+    "GDP\/Year":68452000,
+    "GDP\/Month":5704333
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Pegunungan",
+    "City":"Kabupaten Pegunungan Bintang",
+    "Population":114581,
+    "GDP\/Year":30334000,
+    "GDP\/Month":2527833
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Aceh",
+    "City":"Kota Subulussalam",
+    "Population":107185,
+    "GDP\/Year":27880000,
+    "GDP\/Month":2323333
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Nusa Tenggara Timur",
+    "City":"Kabupaten Nagekeo",
+    "Population":164457,
+    "GDP\/Year":17050000,
+    "GDP\/Month":1420833
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Utara",
+    "City":"Kabupaten Bolaang Mongondow Selatan",
+    "Population":76105,
+    "GDP\/Year":40801000,
+    "GDP\/Month":3400083
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Barat Daya",
+    "City":"Kabupaten Sorong Selatan",
+    "Population":56979,
+    "GDP\/Year":41552000,
+    "GDP\/Month":3462667
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kabupaten Nias Barat",
+    "Population":97526,
+    "GDP\/Year":26031000,
+    "GDP\/Month":2169250
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Nusa Tenggara Timur",
+    "City":"Kabupaten Lembata",
+    "Population":149921,
+    "GDP\/Year":15730000,
+    "GDP\/Month":1310833
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Pegunungan",
+    "City":"Kabupaten Lanny Jaya",
+    "Population":203922,
+    "GDP\/Year":11955000,
+    "GDP\/Month":996250
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Aceh",
+    "City":"Kota Sabang",
+    "Population":42793,
+    "GDP\/Year":42813000,
+    "GDP\/Month":3567750
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Pegunungan",
+    "City":"Kabupaten Tolikara",
+    "Population":252031,
+    "GDP\/Year":8830000,
+    "GDP\/Month":735833
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Tengah",
+    "City":"Kabupaten Puncak Jaya",
+    "Population":220393,
+    "GDP\/Year":7077000,
+    "GDP\/Month":589750
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Maluku",
+    "City":"Kabupaten Maluku Barat Daya",
+    "Population":97020,
+    "GDP\/Year":36666000,
+    "GDP\/Month":3055500
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Barat",
+    "City":"Kabupaten Teluk Wondama",
+    "Population":47494,
+    "GDP\/Year":40739000,
+    "GDP\/Month":3394917
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Maluku Utara",
+    "City":"Kabupaten Pulau Morotai",
+    "Population":82913,
+    "GDP\/Year":25469000,
+    "GDP\/Month":2122417
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Sulawesi Tenggara",
+    "City":"Kabupaten Konawe Kepulauan",
+    "Population":44091,
+    "GDP\/Year":49696000,
+    "GDP\/Month":4141333
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua",
+    "City":"Kabupaten Mamberamo Raya",
+    "Population":41036,
+    "GDP\/Year":58533000,
+    "GDP\/Month":4877750
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Maluku Utara",
+    "City":"Kabupaten Pulau Taliabu",
+    "Population":66361,
+    "GDP\/Year":34392000,
+    "GDP\/Month":2866000
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Tengah",
+    "City":"Kabupaten Dogiyai",
+    "Population":116706,
+    "GDP\/Year":13157000,
+    "GDP\/Month":1096417
+  },
+  {
+    "Region":"Kalimantan - Sulawesi",
+    "Province":"Maluku",
+    "City":"Kabupaten Buru Selatan",
+    "Population":81329,
+    "GDP\/Year":23340000,
+    "GDP\/Month":1945000
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Tengah",
+    "City":"Kabupaten Deiyai",
+    "Population":92629,
+    "GDP\/Year":16593000,
+    "GDP\/Month":1382750
+  },
+  {
+    "Region":"Sumatera",
+    "Province":"Sumatera Utara",
+    "City":"Kabupaten Pakpak Bharat",
+    "Population":57280,
+    "GDP\/Year":30576000,
+    "GDP\/Month":2548000
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Tengah",
+    "City":"Kabupaten Puncak",
+    "Population":178072,
+    "GDP\/Year":14455000,
+    "GDP\/Month":1204583
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Tengah",
+    "City":"Kabupaten Intan Jaya",
+    "Population":137696,
+    "GDP\/Year":10187000,
+    "GDP\/Month":848917
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Nusa Tenggara Timur",
+    "City":"Kabupaten Sabu Raijua",
+    "Population":94860,
+    "GDP\/Year":18279000,
+    "GDP\/Month":1523250
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua",
+    "City":"Kabupaten Supiori",
+    "Population":27965,
+    "GDP\/Year":50794000,
+    "GDP\/Month":4232833
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Pegunungan",
+    "City":"Kabupaten Nduga",
+    "Population":112173,
+    "GDP\/Year":14377000,
+    "GDP\/Month":1198083
+  },
+  {
+    "Region":"East Java - Bali",
+    "Province":"Nusa Tenggara Timur",
+    "City":"Kabupaten Sumba Tengah",
+    "Population":92138,
+    "GDP\/Year":16536000,
+    "GDP\/Month":1378000
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Pegunungan",
+    "City":"Kabupaten Mamberamo Tengah",
+    "Population":50128,
+    "GDP\/Year":28976000,
+    "GDP\/Month":2414667
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Pegunungan",
+    "City":"Kabupaten Yalimo",
+    "Population":105374,
+    "GDP\/Year":15773000,
+    "GDP\/Month":1314417
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Barat",
+    "City":"Kabupaten Manokwari Selatan",
+    "Population":39026,
+    "GDP\/Year":26227000,
+    "GDP\/Month":2185583
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Barat Daya",
+    "City":"Kabupaten Maybrat",
+    "Population":46604,
+    "GDP\/Year":18161000,
+    "GDP\/Month":1513417
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Barat Daya",
+    "City":"Kabupaten Tambrauw",
+    "Population":31041,
+    "GDP\/Year":9726000,
+    "GDP\/Month":810500
+  },
+  {
+    "Region":"Papua",
+    "Province":"Papua Barat",
+    "City":"Kabupaten Pegunungan Arfak",
+    "Population":41383,
+    "GDP\/Year":8662000,
+    "GDP\/Month":721833
+  }
+]
