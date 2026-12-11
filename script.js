@@ -57,36 +57,49 @@ const DEFAULT_ACTIVE_STATUSES = ['Existing', 'Progress', '2027', 'Suspended'];
       const { width, height } = getPinSizeByZoom(zoomLevel);
       const st = String(status || '').toUpperCase();
 
-      let lightColor = '#FF6700'; 
+      // Keep each status visually distinct at every zoom level.
+      let lightColor = '#FF6900';
       let darkColor  = '#D95300';
+      let centerMark = `
+        <circle cx="50" cy="48" r="18" fill="#FFFFFF"/>
+        <circle cx="50" cy="48" r="10" fill="${lightColor}"/>
+      `;
 
       if (st.includes('SUSPENDED')) {
-        lightColor = '#DC2626';
-        darkColor  = '#B91C1C';
+        lightColor = '#8B5CF6';
+        darkColor  = '#6D28D9';
       } else if (st.includes('2027')) {
-        lightColor = '#D97706';
-        darkColor  = '#B45309';
+        lightColor = '#475569';
+        darkColor  = '#334155';
       } else if (st.includes('PROGRESS') || st.includes('UPCOMING')) {
-        lightColor = '#2563EB';  
+        lightColor = '#2563EB';
         darkColor  = '#1D4ED8';
       } else if (st.includes('NO STORE') || st.includes('POTENTIAL') || st.includes('NO MALL')) {
-        lightColor = '#059669';  
+        lightColor = '#059669';
         darkColor  = '#047857';
+      } else if (st.includes('EXISTING')) {
+        // Small Xiaomi-style mi mark only for Existing stores.
+        centerMark = `
+          <rect x="30" y="28" width="40" height="40" rx="10" fill="#FFFFFF"/>
+          <rect x="34" y="32" width="32" height="32" rx="7" fill="#FF6900"/>
+          <text x="50" y="55" text-anchor="middle"
+            font-family="Arial, Helvetica, sans-serif" font-size="20"
+            font-weight="900" letter-spacing="-1.5" fill="#FFFFFF">mi</text>
+        `;
       }
 
       const svgPin = `
-        <svg viewBox="0 0 100 130" style="width: 100%; height: 100%; filter: drop-shadow(0px 2px 3px rgba(0,0,0,0.35));" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 100 130" style="width:100%;height:100%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));" xmlns="http://www.w3.org/2000/svg">
           <path d="M50 0 C22.386 0 0 22.386 0 50 C0 80 50 130 50 130 C50 130 100 80 100 50 C100 22.386 77.614 0 50 0 Z" fill="#FFFFFF"/>
           <path d="M50 6 C25.7 6 6 25.7 6 50 C6 76 50 121 50 121 Z" fill="${lightColor}"/>
           <path d="M50 6 C74.3 6 94 25.7 94 50 C94 76 50 121 50 121 Z" fill="${darkColor}"/>
-          <circle cx="50" cy="48" r="18" fill="#FFFFFF"/>
-          <circle cx="50" cy="48" r="10" fill="${lightColor}"/>
+          ${centerMark}
         </svg>
       `;
 
       return L.divIcon({
         className: 'custom-map-pin-icon',
-        html: `<div style="width: ${width}px; height: ${height}px;">${svgPin}</div>`,
+        html: `<div style="width:${width}px;height:${height}px;">${svgPin}</div>`,
         iconSize: [width, height],
         iconAnchor: [width / 2, height],
         popupAnchor: [0, -height]
@@ -770,15 +783,19 @@ const DEFAULT_ACTIVE_STATUSES = ['Existing', 'Progress', '2027', 'Suspended'];
       panel.classList.remove('collapsed');
 
       const btnCollapse = document.getElementById('btn-toggle-collapse');
+      btnCollapse.setAttribute('type', 'button');
+      btnCollapse.setAttribute('aria-expanded', 'true');
       btnCollapse.addEventListener('click', (e) => {
+        e.preventDefault();
         e.stopPropagation();
-        panel.classList.toggle('collapsed');
-        
-        if (panel.classList.contains('collapsed')) {
-          btnCollapse.textContent = '◄ Show';
-        } else {
-          btnCollapse.textContent = 'Hide ➔';
-        }
+
+        const isCollapsed = panel.classList.toggle('collapsed');
+        btnCollapse.textContent = isCollapsed ? 'Show' : 'Hide ➔';
+        btnCollapse.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+        btnCollapse.setAttribute(
+          'aria-label',
+          isCollapsed ? 'Show distance matrix' : 'Hide distance matrix'
+        );
       });
 
       document.getElementById('btn-radius-clear').addEventListener('click', closeRightPanel);
